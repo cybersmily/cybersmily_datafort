@@ -1,7 +1,7 @@
-import { DiceService } from './../../shared/services/dice/dice.service';
-import { DataService } from './../../shared/services/file-services';
+import { DiceService } from '../../../shared/services/dice/dice.service';
+import { DataService } from '../../../shared/services/file-services';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { CommonUiModule } from './../../shared/modules/common-ui/common-ui.module';
+import { CommonUiModule } from '../../../shared/modules/common-ui/common-ui.module';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { CpRedWeatherMainComponent } from './cp-red-weather-main.component';

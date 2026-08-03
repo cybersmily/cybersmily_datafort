@@ -1,12 +1,12 @@
 import { BehaviorSubject } from 'rxjs';
-import { WEATHER_SEASONS, HEAT_WAVE, COLD_SNAP } from './../models/constants';
-import { CpRedDayWeather } from './../models/cp-red-day-weather';
-import { CpRedWeatherChart } from './../models/cp-red-weather-chart';
-import { DiceService } from './../../shared/services/dice/dice.service';
+import { WEATHER_SEASONS, HEAT_WAVE, COLD_SNAP } from '../models/constants';
+import { CpRedDayWeather } from '../models/cp-red-day-weather';
+import { CpRedWeatherChart } from '../models/cp-red-weather-chart';
+import { DiceService } from '../../../shared/services/dice/dice.service';
 import {
   DataService,
   JsonDataFiles,
-} from './../../shared/services/file-services';
+} from '../../../shared/services/file-services';
 import { Injectable } from '@angular/core';
 
 @Injectable({

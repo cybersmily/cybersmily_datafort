@@ -1,9 +1,9 @@
 import { Observable } from 'rxjs';
-import { WEATHER_SEASONS, DAYS_WEEK_ABBREV } from './../models/constants';
-import { CpRedWeatherGeneratorService } from './../services/cp-red-weather-generator.service';
-import { SeoService } from './../../shared/services/seo/seo.service';
-import { CpRedDayWeatherPdf } from './../models/cp-red-day-weather-pdf';
-import { CpRedDayWeather } from './../models/cp-red-day-weather';
+import { WEATHER_SEASONS, DAYS_WEEK_ABBREV } from '../models/constants';
+import { CpRedWeatherGeneratorService } from '../services/cp-red-weather-generator.service';
+import { SeoService } from '../../../shared/services/seo/seo.service';
+import { CpRedDayWeatherPdf } from '../models/cp-red-day-weather-pdf';
+import { CpRedDayWeather } from '../models/cp-red-day-weather';
 import { faDice, faFilePdf } from '@fortawesome/free-solid-svg-icons';
 import { Component, OnInit } from '@angular/core';
 

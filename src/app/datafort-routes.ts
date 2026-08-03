@@ -200,14 +200,14 @@ export const mainRoutes: Routes = [
   {
     path: 'apps/weather',
     loadChildren: () =>
-      import('./app-cp-red-weather/app-cp-red-weather.module').then(
+      import('./features/app-cp-red-weather/app-cp-red-weather.module').then(
         (m) => m.AppCpRedWeatherModule
       ),
   },
   {
     path: 'apps/nightmarket',
     loadChildren: () =>
-      import('./app-night-market/app-night-market.module').then(
+      import('./app-cp-red-night-market/app-night-market.module').then(
         (m) => m.AppNightMarketModule
       ),
   },

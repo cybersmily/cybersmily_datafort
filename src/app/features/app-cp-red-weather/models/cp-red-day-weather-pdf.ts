@@ -1,4 +1,4 @@
-import { CelsiusPipe } from './../../shared/pipes/celsius.pipe';
+import { CelsiusPipe } from '../../../shared/pipes/celsius.pipe';
 import { CpRedDayWeather } from './cp-red-day-weather';
 import { jsPDF } from 'jspdf';
 import { DAYS_WEEK_ABBREV } from './constants';

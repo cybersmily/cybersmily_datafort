@@ -1,5 +1,5 @@
-import { DataService } from './../../shared/services/file-services/dataservice/data.service';
-import { DiceService } from './../../shared/services/dice/dice.service';
+import { DataService } from '../../../shared/services/file-services/dataservice/data.service';
+import { DiceService } from '../../../shared/services/dice/dice.service';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 
