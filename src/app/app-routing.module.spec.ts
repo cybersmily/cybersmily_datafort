@@ -6,7 +6,7 @@ import { DataSectionModule } from './appdata/datasection.module';
 import { AppCpRedLifepathModule } from './app-cp-red-lifepath/app-cp-red-lifepath.module';
 import { AppLifepathModule } from './app-lifepath/app-lifepath.module';
 import { AppCharacterGeneratorModule } from './app-character-generator/app-character-generator.module';
-import { AppCpRedTemplateCharacterModule } from './app-cp-red-template-character/app-cp-red-template-character.module';
+import { AppCpRedTemplateCharacterModule } from './features/app-cp-red-template-character/app-cp-red-template-character.module';
 import { AppMaxmetalModule } from './app-maxmetal/app-maxmetal.module';
 import { AppNetrunModule } from './app-netrun/app-netrun.module';
 import { AppFixerCalcModule } from './app-fixer-calc/app-fixer-calc.module';

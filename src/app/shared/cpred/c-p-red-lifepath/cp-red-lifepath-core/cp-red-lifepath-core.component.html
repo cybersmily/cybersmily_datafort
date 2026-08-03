@@ -74,7 +74,7 @@
     </div>
 
     <div class="row">
-      @for (friend of coreLifePath.friends; track friend) {
+      @for (friend of coreLifePath.friends; track $index) {
         <div
           class="col-12 col-md-6 col-lg-4"
           >
@@ -88,7 +88,7 @@
       </div>
     </div>
     <div class="row">
-      @for (lovers of coreLifePath.loveAffairs; track lovers) {
+      @for (lovers of coreLifePath.loveAffairs; track  $index) {
         <div
           class="col-12 col-md-6 col-lg-4"
           >
@@ -101,7 +101,7 @@
         ENEMIES ({{ coreLifePath.enemies.length }})
       </div>
     </div>
-    @for (enemy of coreLifePath.enemies; track enemy) {
+    @for (enemy of coreLifePath.enemies; track  $index) {
       <div class="row">
         <div class="col-12 col-md-4 position-relative">
           <span class="csd-redcore-lp-label ms-3">Who?</span>
@@ -149,7 +149,7 @@
       <div class="col csd-redcore-lp-hdr">ROLE LIFEPATH</div>
     </div>
     <div class="row">
-      @for (prop of coreLifePath.role; track prop) {
+      @for (prop of coreLifePath.role; track  $index) {
         <div
           class="col-12 col-md-6 col-lg-4 position-relative"
           >

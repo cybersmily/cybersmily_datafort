@@ -1,0 +1,53 @@
+<div class="container">
+
+  <div class="row hidden-print">
+    <div class="col-12">
+      <h2>Quick Pre-generator Characters for Cyberpunk Red Jumpstart Kit</h2>
+      <p>
+        This unofficial utility is for creating a random PC/NPC based on Cyberpunk Red Jumpstart Kit templates.
+        The character the gets generate will have the random name, role, stats, and lifepath as per the jumpstart kit
+        templates.
+        You can print this sheet, currently there is no save mechanism.
+      </p>
+      <p>
+        You can purchase Cyberpunk Red Jumpstart Kit from <a href="https://collabs.shop/jspi6s" alt="R. Talsorian"
+          target="_blank">R. Talsorian Games here</a>
+        or the PDF from <a href="https://www.drivethrurpg.com/product/279014/Cyberpunk-Red-Jumpstart-Kit"
+          alt="Drive Thru RPG" target="_blank">Drive Thru RPG here</a>.
+      </p>
+      <p>NOTE: JSK is being discontinued as there is the full rules <a href="https://collabs.shop/1bsvws"
+          alt="R. Talsorian" target="_blank">Cyberpunk Red Core Rulebook</a></p>
+    </div>
+  </div>
+  <div class="row hidden-print">
+    <div class="col-12">
+      <fa-icon [icon]="faDice" class="csd-icon-xl csd-icon-btn csd-dice" (click)="generate()"></fa-icon> - Click to
+      generate a template character
+    </div>
+  </div>
+  <br>
+  @if(character$ | async; as character) {
+  <div class="row">
+    <div class="col-12">
+      <cs-temp-generator-stats [stats]="character.stats" [role]="character.role"
+        [name]="character.name"></cs-temp-generator-stats>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-12">
+      <div class="float-start" style="width:500px;">
+        <cs-temp-generator-skills [skills]="character.skills"></cs-temp-generator-skills>
+        <br>
+        <cs-temp-generator-lifepath [lifepath]="character.lifepath"></cs-temp-generator-lifepath>
+      </div>
+      <div class="float-start">
+        <cs-temp-generator-armor [armor]="character.armor"></cs-temp-generator-armor>
+        <br>
+        <cs-temp-generator-weapons [weapons]="character.weapons"></cs-temp-generator-weapons>
+        <br>
+        <cs-temp-generator-gear [gear]="character.gear" [cyberware]="character.cyberware"></cs-temp-generator-gear>
+      </div>
+    </div>
+  </div>
+  }
+</div>

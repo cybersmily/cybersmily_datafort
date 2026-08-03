@@ -11,66 +11,66 @@
         </div>
       </div>
       <br>
-        <div class="row">
-          <div class="col-12 col-lg-2 cpred-lp-title">
-            Motivations:
-          </div>
-          <div class="col-12 col-lg-9">
-            <textarea class=" cpred-lp-value" [(ngModel)]="lifepath.motivation"></textarea>
-          </div>
+      <div class="row">
+        <div class="col-12 col-lg-2 cpred-lp-title">
+          Motivations:
         </div>
-        <br>
-          <div class="row">
-            <div class="col-12 col-lg-2 cpred-lp-title">
-              Goals:
-            </div>
-            <div class="col-12 col-lg-9">
-              <textarea class=" cpred-lp-value" [(ngModel)]="lifepath.goals"></textarea>
-            </div>
-          </div>
-          <br>
-            <div class="row">
-              <div class="col-12 col-lg-2 cpred-lp-title">
-                Friends ({{lifepath.friends.length}}):
-              </div>
-              <div class="col-12 col-lg-9">
-                @for (friend of lifepath.friends; track friend) {
-                  <textarea class="cpred-lp-value">{{friend}}</textarea>
-                }
-              </div>
-            </div>
-            <br>
-              <div class="row">
-                <div class="col-12 col-lg-2 cpred-lp-title">
-                  Enemies ({{lifepath.enemies.length}}):
-                </div>
-                <div class="col-12 col-lg-9">
-                  @for (enemy of lifepath.enemies; track enemy) {
-                    <textarea class="cpred-lp-value">{{enemy}}</textarea>
-                  }
-                </div>
-              </div>
-              <br>
-                <div class="row">
-                  <div class="col-12 col-lg-2 cpred-lp-title">
-                    Romance:
-                  </div>
-                  <div class="col-12 col-lg-9">
-                    <textarea class=" cpred-lp-value" [(ngModel)]="lifepath.romance"></textarea>
-                  </div>
-                </div>
-                <br>
-                  <div class="row">
-                    <div class="col-12 col-lg-2 cpred-lp-title">
-                      Personality:
-                    </div>
-                    <div class="col-12 col-lg-9">
-                      <textarea class=" cpred-lp-value" [(ngModel)]="lifepath.personality"></textarea>
-                    </div>
-                  </div>
-                  <br>
-                  </div>
+        <div class="col-12 col-lg-9">
+          <textarea class=" cpred-lp-value" [(ngModel)]="lifepath.motivation"></textarea>
+        </div>
+      </div>
+      <br>
+      <div class="row">
+        <div class="col-12 col-lg-2 cpred-lp-title">
+          Goals:
+        </div>
+        <div class="col-12 col-lg-9">
+          <textarea class=" cpred-lp-value" [(ngModel)]="lifepath.goals"></textarea>
+        </div>
+      </div>
+      <br>
+      <div class="row">
+        <div class="col-12 col-lg-2 cpred-lp-title">
+          Friends ({{lifepath.friends.length}}):
+        </div>
+        <div class="col-12 col-lg-9">
+          @for (friend of lifepath.friends; track $index) {
+          <textarea class="cpred-lp-value">{{friend}}</textarea>
+          }
+        </div>
+      </div>
+      <br>
+      <div class="row">
+        <div class="col-12 col-lg-2 cpred-lp-title">
+          Enemies ({{lifepath.enemies.length}}):
+        </div>
+        <div class="col-12 col-lg-9">
+          @for (enemy of lifepath.enemies; track $index) {
+          <textarea class="cpred-lp-value">{{enemy}}</textarea>
+          }
+        </div>
+      </div>
+      <br>
+      <div class="row">
+        <div class="col-12 col-lg-2 cpred-lp-title">
+          Romance:
+        </div>
+        <div class="col-12 col-lg-9">
+          <textarea class=" cpred-lp-value" [(ngModel)]="lifepath.romance"></textarea>
+        </div>
+      </div>
+      <br>
+      <div class="row">
+        <div class="col-12 col-lg-2 cpred-lp-title">
+          Personality:
+        </div>
+        <div class="col-12 col-lg-9">
+          <textarea class=" cpred-lp-value" [(ngModel)]="lifepath.personality"></textarea>
+        </div>
+      </div>
+      <br>
+    </div>
 
-                  <div class="cpred-bottom-bar"></div>
-                </div>
-              </div>
+    <div class="cpred-bottom-bar"></div>
+  </div>
+</div>

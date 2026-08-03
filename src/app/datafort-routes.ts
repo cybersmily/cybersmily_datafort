@@ -67,7 +67,7 @@ export const mainRoutes: Routes = [
   {
     path: 'apps/lpredjmp',
     loadChildren: () =>
-      import('./app-cp-red-lifepath/app-cp-red-lifepath.module').then(
+      import('./features/app-cp-red-lifepath/app-cp-red-lifepath.module').then(
         (m) => m.AppCpRedLifepathModule
       ),
   },
@@ -82,14 +82,14 @@ export const mainRoutes: Routes = [
     path: 'apps/redchargen',
     loadChildren: () =>
       import(
-        './app-cp-red-character-generator/app-cp-red-character-generator.module'
+        './features/app-cp-red-character-generator/app-cp-red-character-generator.module'
       ).then((m) => m.AppCpRedCharacterGeneratorModule),
   },
 
   {
     path: 'apps/redlifepath',
     loadChildren: () =>
-      import('./app-cp-red-lifepath/app-cp-red-lifepath.module').then(
+      import('./features/app-cp-red-lifepath/app-cp-red-lifepath.module').then(
         (m) => m.AppCpRedLifepathModule
       ),
   },
@@ -173,20 +173,20 @@ export const mainRoutes: Routes = [
     path: 'apps/qkpregen',
     loadChildren: () =>
       import(
-        './app-cp-red-template-character/app-cp-red-template-character.module'
+        './features/app-cp-red-template-character/app-cp-red-template-character.module'
       ).then((m) => m.AppCpRedTemplateCharacterModule),
   },
   {
     path: 'apps/rednet',
     loadChildren: () =>
-      import('./app-cp-red-net-arch/app-cp-red-net-arch.module').then(
+      import('./features/app-cp-red-net-arch/app-cp-red-net-arch.module').then(
         (m) => m.AppCpRedNetArchModule
       ),
   },
   {
     path: 'apps/reddating',
     loadChildren: () =>
-      import('./app-cp-red-dating/app-cp-red-dating.module').then(
+      import('./features/app-cp-red-dating/app-cp-red-dating.module').then(
         (m) => m.AppCpRedDatingModule
       ),
   },
@@ -207,7 +207,7 @@ export const mainRoutes: Routes = [
   {
     path: 'apps/nightmarket',
     loadChildren: () =>
-      import('./app-cp-red-night-market/app-night-market.module').then(
+      import('./features/app-cp-red-night-market/app-night-market.module').then(
         (m) => m.AppNightMarketModule
       ),
   },
