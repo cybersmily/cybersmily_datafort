@@ -12,7 +12,6 @@ import { TooltipModule } from 'ngx-bootstrap/tooltip';
 import { TypeaheadModule } from 'ngx-bootstrap/typeahead';
 import { NgModule } from '@angular/core';
 import { CsdComboBoxComponent } from './csd-combo-box/csd-combo-box.component';
-import { NgxMasonryModule } from 'ngx-masonry';
 import { DndModule } from 'ngx-drag-drop';
 
 @NgModule({
@@ -20,24 +19,22 @@ import { DndModule } from 'ngx-drag-drop';
   imports: [
     CommonModule,
     FormsModule,
-    NgxMasonryModule,
     DndModule,
-    AccordionModule.forRoot(),
-    BsDropdownModule.forRoot(),
-    CollapseModule.forRoot(),
+    AccordionModule,
+    BsDropdownModule,
+    CollapseModule,
     ModalModule,
-    PopoverModule.forRoot(),
-    SortableModule.forRoot(),
-    TabsModule.forRoot(),
-    TooltipModule.forRoot(),
-    TypeaheadModule.forRoot(),
+    PopoverModule,
+    SortableModule,
+    TabsModule,
+    TooltipModule,
+    TypeaheadModule,
     FontAwesomeModule,
   ],
   exports: [
     FormsModule,
     ReactiveFormsModule,
     AccordionModule,
-    NgxMasonryModule,
     DndModule,
     BsDropdownModule,
     CollapseModule,

@@ -139,6 +139,7 @@ BUTTON {
 .csd-box {
   background-color: #ddd;
   color: #333;
+  break-inside: avoid;  
 }
 
 .csd-cell-disabled {

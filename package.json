@@ -40,12 +40,10 @@
     "file-saver": "^2.0.5",
     "jasmine-marbles": "^0.9.2",
     "jspdf": "^4.2.1",
-    "masonry-layout": "^4.2.2",
     "ngx-bootstrap": "^21.2.1",
     "ngx-color": "^10.1.0",
     "ngx-drag-drop": "^21.0.6",
     "ngx-image-compress": "^18.1.7",
-    "ngx-masonry": "^14.0.1",
     "ngx-ui-loader": "^19.0.0",
     "primeng": "^21.0.1",
     "rxjs": "^7.8.2",
@@ -65,9 +63,7 @@
     "@types/node": "^12.11.1",
     "@typescript-eslint/eslint-plugin": "^5.34.0",
     "@typescript-eslint/parser": "^5.34.0",
-    "codelyzer": "^0.0.28",
     "eslint": "^8.22.0",
-    "handlebars": "^4.7.7",
     "jasmine-core": "^4.5.0",
     "jasmine-spec-reporter": "~5.0.0",
     "karma": "^6.3.17",
@@ -76,7 +72,6 @@
     "karma-jasmine": "~4.0.0",
     "karma-jasmine-html-reporter": "^1.5.0",
     "karma-verbose-reporter": "0.0.6",
-    "ts-node": "~7.0.1",
     "typescript": "^5.9.3"
   }
 }

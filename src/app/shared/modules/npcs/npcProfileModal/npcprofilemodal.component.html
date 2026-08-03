@@ -1,13 +1,12 @@
+@if(npcProfile$ | async; as npcProfile ) {
 <div class="modal-header">
   <h4 class="modal-title float-start">{{npcProfile.handle}}</h4>
-  <button type="button" class="btn-close float-end" aria-label="Close" (click)="bsModalRef.hide()">
-
-  </button>
+  <button type="button" class="btn-close float-end" aria-label="Close" (click)="bsModalRef.hide()"></button>
 </div>
 <div class="modal-body">
   <div class="row">
     <div class="col-12 col-md-5 col-lg-4 csdProfilePic">
-      <img class="rounded" src="{{imgFile}}" alt="{{npcProfile.handle}} - NPC for Cyberpunk 2020"/>
+      <img class="rounded" src="/img/peeps/{{npcProfile.img}}.png" alt="{{npcProfile.handle}} - NPC for Cyberpunk 2020"/>
     </div>
     <div class="col-12 col-md-7 col-lg-8">
       <div><strong>Name:</strong> {{npcProfile?.name}}</div>
@@ -31,7 +30,7 @@
           <div class="col-4">
               <div><strong>MA-</strong>{{npcProfile.stats.ma}}</div>
               <div><strong>BODY-</strong>{{npcProfile.stats.body}}</div>
-              <div><strong>EMP-</strong>{{npcProfile.stats.emp}}/{{adjustedEmp()}}</div>
+              <div><strong>EMP-</strong>{{npcProfile.stats.emp}}/{{adjustedEmp(npcProfile.stats.emp,npcProfile.stats.hc)}}</div>
           </div>
         </div>
     </div>
@@ -44,7 +43,7 @@
     </div>
     <div class="col-12 col-sm-8 col-lg-9">
         <span>{{npcProfile.career.specialability}}-{{npcProfile.career.value}}; </span>
-        @for(skill of npcSkills;track $index){
+        @for(skill of loadSkills(npcProfile.skills, npcProfile.stats);track $index){
         <span>{{skill.name}}-{{skill.value}}({{skill.total}}); </span>
         }
     </div>
@@ -121,3 +120,4 @@
 </div>
 <div class="modal-footer">
 </div>
+}

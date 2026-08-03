@@ -8,8 +8,6 @@ import { NgModule } from '@angular/core';
 import { SaveFileService, DataService } from './shared/services/file-services';
 import { PipesModule } from './shared/pipes/pipes.module';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { providePrimeNG } from 'primeng/config';
 import Aura from '@primeuix/themes/aura';
 
@@ -22,12 +20,10 @@ import Aura from '@primeuix/themes/aura';
         ApphomeModule,
         PipesModule,
         AppRoutingModule,
-        FontAwesomeModule,
-        BrowserAnimationsModule
+        FontAwesomeModule
       ],
         providers: [DataService,
           SaveFileService, provideHttpClient(withInterceptorsFromDi()),
-          provideAnimationsAsync(),
           providePrimeNG({
             theme: {
               preset: Aura

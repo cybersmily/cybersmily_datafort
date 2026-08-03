@@ -1,0 +1,11 @@
+<div class="container csd-rounded">
+  @if(articleHTML$ | async; as articleHTML) {
+    <div class="small">Last updated {{ updated }}</div>
+    <h2>{{ title }}</h2>
+    <div [innerHTML]="articleHTML"></div>
+  } @else {
+      <div class="text-center">
+        <fa-icon [icon]="faSpinner"></fa-icon>
+      </div>  
+  }
+</div>

@@ -1,6 +1,6 @@
 import { ShopSectionModule } from './appshop/shopsection.module';
 import { PeepSectionModule } from './apppeeps/peepsection.module';
-import { ModSectionModule } from './appmod/modsection.module';
+import { ModSectionModule } from './features/app-mod/modsection.module';
 import { GigSectionModule } from './appgigs/gigsection.module';
 import { DataSectionModule } from './appdata/datasection.module';
 import { AppCpRedLifepathModule } from './app-cp-red-lifepath/app-cp-red-lifepath.module';

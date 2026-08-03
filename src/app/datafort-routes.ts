@@ -14,27 +14,27 @@ export const mainRoutes: Routes = [
   {
     path: 'data',
     loadChildren: () =>
-      import('./appdata/datasection.module').then((m) => m.DataSectionModule),
+      import('./features/app-data/datasection.module').then((m) => m.DataSectionModule),
   },
   {
     path: 'mods',
     loadChildren: () =>
-      import('./appmod/modsection.module').then((m) => m.ModSectionModule),
+      import('./features/app-mod/modsection.module').then((m) => m.ModSectionModule),
   },
   {
     path: 'shop',
     loadChildren: () =>
-      import('./appshop/shopsection.module').then((m) => m.ShopSectionModule),
+      import('./features/app-shop/shopsection.module').then((m) => m.ShopSectionModule),
   },
   {
     path: 'peeps',
     loadChildren: () =>
-      import('./apppeeps/peepsection.module').then((m) => m.PeepSectionModule),
+      import('./features/app-peeps/peepsection.module').then((m) => m.PeepSectionModule),
   },
   {
     path: 'gigs',
     loadChildren: () =>
-      import('./appgigs/gigsection.module').then((m) => m.GigSectionModule),
+      import('./features/app-gigs/gigsection.module').then((m) => m.GigSectionModule),
   },
   {
     path: 'apps/clubgen',
@@ -215,7 +215,7 @@ export const mainRoutes: Routes = [
   {
     path: 'dlow',
     loadChildren: () =>
-      import('./appdlow/dlowsection.module').then((m) => m.DlowSectionModule),
+      import('./features/app-dlow/dlowsection.module').then((m) => m.DlowSectionModule),
   },
   {
     path: 'beta',

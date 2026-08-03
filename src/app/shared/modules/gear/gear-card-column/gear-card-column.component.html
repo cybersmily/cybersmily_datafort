@@ -1,5 +1,5 @@
-<ngx-masonry>
+<div style="column-count:3" >
   @for (equip of gearList; track equip) {
-    <cs-gear-card ngxMasonryItem [gear]="equip" class="masonry-item"></cs-gear-card>
+    <cs-gear-card [gear]="equip" class="masonry-item"></cs-gear-card>
   }
-</ngx-masonry>
+</div>

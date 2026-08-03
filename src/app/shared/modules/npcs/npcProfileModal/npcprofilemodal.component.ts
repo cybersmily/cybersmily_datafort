@@ -1,76 +1,56 @@
 import { DataService } from './../../../services/file-services';
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { Npc } from '../../../models/character';
 import { BsModalRef } from 'ngx-bootstrap/modal';
-import { NpcSkill, Skill } from '../../../cp2020/cp2020-skills/models';
+import { NpcSkill, Skill, SkillBlock } from '../../../cp2020/cp2020-skills/models';
+import { Observable } from 'rxjs';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
     selector: 'cs-npcprofile-modal',
     templateUrl: './npcprofilemodal.component.html',
     styleUrls: ['./npcprofilemodal.component.css'],
-    standalone: false
+    imports: [AsyncPipe],
+    standalone: true
 })
 export class NpcProfileModalComponent implements OnInit {
-  npcFile: string;
-  npcProfile: Npc;
-  skillStatsList: string[] = [
-    'attr',
-    'int',
-    'ref',
-    'tech',
-    'body',
-    'cool',
-    'emp',
-  ];
-  imgFile: string;
+  bsModalRef = inject(BsModalRef);
+  private dataService = inject(DataService);
 
-  npcSkills: NpcSkill[];
+  npcFile?:string;
+  npcProfile$: Observable<Npc>;
+  skillStatsList: string[] = ['attr', 'cool', 'emp', 'int', 'ref', 'tech'];
 
-  constructor(
-    public bsModalRef: BsModalRef,
-    private dataService: DataService
-  ) {}
+  constructor() {}
 
-  ngOnInit() {
-    this.npcProfile = new Npc();
-    this.npcSkills = new Array();
-    // load NPC file
-    this.loadNpc();
+  ngOnInit(): void {
+    this.npcProfile$ = this.dataService.GetJson<Npc>(this.npcFile);
   }
 
-  loadNpc() {
-    if (this.npcFile) {
-      this.dataService.GetJson<Npc>(this.npcFile).subscribe(
-        (resultObj) => {
-          this.npcProfile = new Npc(resultObj);
-          this.loadSkills();
-          this.imgFile = this.npcProfile.imgFile;
-        },
-        (error) => console.error('Error :: failed to load NPC file.', error)
-      );
-    }
-  }
-
-  loadSkills() {
+  loadSkills(skills: SkillBlock | string[] | Skill[] | NpcSkill[], statValues: any): NpcSkill[] {
     // recreate the skill list with the stat bonuses
-    if (this.npcProfile.skills instanceof Array) {
-      if (typeof this.npcProfile.skills === 'string') {
-        this.npcSkills = this.npcProfile.skills as NpcSkill[];
+    if (skills instanceof Array) {
+      if (typeof skills === 'string') {
+        return skills as NpcSkill[];
       } else {
-        let skills: Skill[];
-        skills = this.npcProfile.skills as Skill[];
-        skills.forEach((element) => {
-          this.npcSkills.push({
+        const npcSkills: NpcSkill[] = [];
+        let newSkills: Skill[];
+        newSkills = skills as Skill[];
+        newSkills.forEach((element) => {
+          npcSkills.push({
             name: element.name,
             value: element.value,
             total: 0,
           });
         });
+        return npcSkills;
       }
     } else {
+      const npcSkills: NpcSkill[] = [];
       this.skillStatsList.forEach((stat) => {
-        this.fillSkillArray(stat);
+        npcSkills.push(...this.fillSkillArray(stat, statValues[stat], skills));
       });
+      return npcSkills;
     }
   }
 
@@ -80,20 +60,23 @@ export class NpcProfileModalComponent implements OnInit {
    * @param {string} stat - Name of the stat to create skills for.
    * @memberof NpcProfileComponent
    */
-  fillSkillArray(stat: string) {
-    if (stat in this.npcProfile.skills) {
-      this.npcProfile.skills[stat].forEach((element) => {
-        const total = element.value + (this.npcProfile.stats[stat] as number);
-        this.npcSkills.push({
+  fillSkillArray(stat: string, statValue: number, npcSkills: SkillBlock | string[] | Skill[] | NpcSkill[]): NpcSkill[] {
+    if (stat in npcSkills) {
+      const result: NpcSkill[] = [];
+      npcSkills[stat].forEach((element) => {
+        const total = element.value + statValue;
+        result.push({
           name: element.name,
           value: element.value,
           total: total,
         });
       });
+      return result;
     }
+    return [];
   }
 
-  adjustedEmp() {
-    return Math.ceil(this.npcProfile.stats.emp - this.npcProfile.stats.hc / 10);
+  adjustedEmp(emp: number, hc: number): number {
+    return Math.ceil(emp - hc / 10);
   }
 }
