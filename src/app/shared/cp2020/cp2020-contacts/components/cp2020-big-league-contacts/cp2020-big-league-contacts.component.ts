@@ -2,7 +2,7 @@ import { SaveFileService } from './../../../../services/file-services/save-file/
 import { FixerBigLeagueGenerationService } from './../../services/fixer-big-league-generation/fixer-big-league-generation.service';
 import { DiceService } from './../../../../services/dice/dice.service';
 import { faDice, faRedo, faFile } from '@fortawesome/free-solid-svg-icons';
-import { Component, OnChanges, OnInit, SimpleChanges, input, output } from '@angular/core';
+import { Component, OnChanges, OnInit, SimpleChanges, input, output, inject } from '@angular/core';
 import { BigLeagueContact } from '../../models';
 
 @Component({
@@ -12,10 +12,14 @@ import { BigLeagueContact } from '../../models';
     standalone: false
 })
 export class Cp2020BigLeagueContactsComponent implements OnInit, OnChanges {
+  private bigLeagueGeneratorService = inject(FixerBigLeagueGenerationService);
+  private dice = inject(DiceService);
+  private fileService = inject(SaveFileService);
+
   bigLeagueContacts = input<Array<BigLeagueContact>>(new Array<BigLeagueContact>());
   skillLevel = input<number>(0);
   canPrint = input<boolean>(false);
-
+  
   updateContacts = output<Array<BigLeagueContact>>();
 
   faDice = faDice;
@@ -29,9 +33,6 @@ export class Cp2020BigLeagueContactsComponent implements OnInit, OnChanges {
   availablePoints: number = 0;
 
   constructor(
-    private bigLeagueGeneratorService: FixerBigLeagueGenerationService,
-    private dice: DiceService,
-    private fileService: SaveFileService
   ) {}
 
   ngOnInit(): void {
@@ -59,11 +60,12 @@ export class Cp2020BigLeagueContactsComponent implements OnInit, OnChanges {
   generateContacts() {
     if (this.skillLevel() > 0) {
       this.currContacts = new Array<BigLeagueContact>();
-      this.currContacts = this.bigLeagueGeneratorService.generateContactList(
+      this.calculatePoints();
+      this.currContacts = [...this.bigLeagueGeneratorService.generateContactList(
         this.dice,
-        this.currContacts.map((con) => con.name),
+        [],
         this.availablePoints
-      );
+      )];
       this.update();
     }
   }

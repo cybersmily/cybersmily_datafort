@@ -1,4 +1,4 @@
-import { HotStuffMaxRollCalculation } from './../../functions/hot-stuff-max-roll-calculation';
+import { HotStuffMaxRollCalculation } from '../../helpers/hot-stuff-max-roll-calculation';
 import { HotStuffArea } from './../../models/hot-stuff-area';
 import { DiceService } from './../../../../services/dice/dice.service';
 import { Injectable } from '@angular/core';

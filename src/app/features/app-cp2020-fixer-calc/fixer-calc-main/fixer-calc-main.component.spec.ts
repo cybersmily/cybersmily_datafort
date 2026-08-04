@@ -1,9 +1,9 @@
-import { Cp2020ContactsModule } from './../../shared/cp2020/cp2020-contacts/cp2020-contacts.module';
-import { DiceService } from './../../shared/services/dice/dice.service';
-import { DataService } from './../../shared/services/file-services';
+import { Cp2020ContactsModule } from '../../../shared/cp2020/cp2020-contacts/cp2020-contacts.module';
+import { DiceService } from '../../../shared/services/dice/dice.service';
+import { DataService } from '../../../shared/services/file-services';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { SeoService } from './../../shared/services/seo/seo.service';
-import { CommonUiModule } from './../../shared/modules/common-ui/common-ui.module';
+import { SeoService } from '../../../shared/services/seo/seo.service';
+import { CommonUiModule } from '../../../shared/modules/common-ui/common-ui.module';
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { FixerCalcMainComponent } from './fixer-calc-main.component';

@@ -2,10 +2,7 @@ import { faRedo } from '@fortawesome/free-solid-svg-icons';
 import { KeyValue } from '@angular/common';
 import {
   Component,
-  Input,
   OnInit,
-  Output,
-  EventEmitter,
   OnChanges,
   input,
   output,

@@ -9,7 +9,7 @@ import { AppCharacterGeneratorModule } from './app-character-generator/app-chara
 import { AppCpRedTemplateCharacterModule } from './features/app-cp-red-template-character/app-cp-red-template-character.module';
 import { AppMaxmetalModule } from './app-maxmetal/app-maxmetal.module';
 import { AppNetrunModule } from './app-netrun/app-netrun.module';
-import { AppFixerCalcModule } from './app-fixer-calc/app-fixer-calc.module';
+import { AppFixerCalcModule } from './features/app-cp2020-fixer-calc/app-fixer-calc.module';
 import { AppDeckManagerModule } from './app-deck-manager/app-deck-manager.module';
 import { AppDrugLabModule } from './features/app-cp2020-drug-lab/app-drug-lab.module';
 import { AppFashionGeneratorModule } from './app-fashion-generator/app-fashion-generator.module';

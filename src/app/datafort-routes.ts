@@ -131,7 +131,7 @@ export const mainRoutes: Routes = [
   {
     path: 'apps/fixcalc',
     loadChildren: () =>
-      import('./app-fixer-calc/app-fixer-calc.module').then(
+      import('./features/app-cp2020-fixer-calc/app-fixer-calc.module').then(
         (m) => m.AppFixerCalcModule
       ),
   },

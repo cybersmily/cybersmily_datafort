@@ -1,7 +1,7 @@
-import { LocalStorageManagerService } from './../../shared/services/local-storage-manager/local-storage-manager.service';
-import { SeoService } from './../../shared/services/seo/seo.service';
-import { Component, OnInit } from '@angular/core';
-import { HotStuffArea } from '../../shared/cp2020/cp2020-contacts/models';
+import { LocalStorageManagerService } from '../../../shared/services/local-storage-manager/local-storage-manager.service';
+import { SeoService } from '../../../shared/services/seo/seo.service';
+import { Component, inject, OnInit } from '@angular/core';
+import { HotStuffArea } from '../../../shared/cp2020/cp2020-contacts/models';
 
 @Component({
   selector: 'cs-fixer-calc-main',
@@ -14,10 +14,10 @@ export class FixerCalcMainComponent implements OnInit {
 
   areaList: Array<HotStuffArea> = new Array<HotStuffArea>();
   streetdeal: number = 0;
+  private seo = inject(SeoService);
+  private localStorageService = inject(LocalStorageManagerService);
 
   constructor(
-    private seo: SeoService,
-    private localStorageService: LocalStorageManagerService
   ) {}
 
   ngOnInit() {

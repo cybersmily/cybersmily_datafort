@@ -4,7 +4,7 @@ import { Cp2020FixerContactDataService } from './../../services/cp2020-fixer-con
 import { DiceService } from './../../../../services/dice/dice.service';
 import { FixerHotStuffGenerationService } from './../../services/fixer-hot-stuff-generation/fixer-hot-stuff-generation.service';
 import { HotStuffArea } from './../../models';
-import { Component, input, OnInit, Output, EventEmitter, output } from '@angular/core';
+import { Component, input, OnInit, inject, output } from '@angular/core';
 import { faRedo, faDice, faFile } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
@@ -17,6 +17,11 @@ export class Cp2020HotStuffContactsComponent implements OnInit {
   faRedo = faRedo;
   faDice = faDice;
   faFile = faFile;
+  
+  private hotStuffGenerateService = inject(FixerHotStuffGenerationService);
+  private dice = inject(DiceService);
+  private fileService = inject(SaveFileService);
+  private fixerDataService = inject(Cp2020FixerContactDataService);
 
   hotStuffContacts = input<Array<HotStuffArea>>();
   skillLevel = input<number>(0);
@@ -27,10 +32,6 @@ export class Cp2020HotStuffContactsComponent implements OnInit {
   fieldList: Array<string> = new Array<string>();
 
   constructor(
-    private hotStuffGenerateService: FixerHotStuffGenerationService,
-    private dice: DiceService,
-    private fileService: SaveFileService,
-    private fixerDataService: Cp2020FixerContactDataService
   ) {}
 
   ngOnInit(): void {

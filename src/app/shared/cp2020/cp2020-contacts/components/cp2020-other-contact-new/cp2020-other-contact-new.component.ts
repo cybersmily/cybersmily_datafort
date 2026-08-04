@@ -1,6 +1,6 @@
 import { Cp2020PlayerContact } from './../../models/cp2020-player-contact';
 import { faPlus, faTimes, faSave } from '@fortawesome/free-solid-svg-icons';
-import { Component, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, output, EventEmitter } from '@angular/core';
 
 @Component({
     selector: 'cs-cp2020-other-contact-new',
@@ -16,8 +16,7 @@ export class Cp2020OtherContactNewComponent implements OnInit {
   currContact: Cp2020PlayerContact = new Cp2020PlayerContact();
   isEdit: boolean = false;
 
-  @Output()
-  add: EventEmitter<Cp2020PlayerContact> = new EventEmitter<Cp2020PlayerContact>();
+  add = output<Cp2020PlayerContact>();
 
   constructor() {}
 
