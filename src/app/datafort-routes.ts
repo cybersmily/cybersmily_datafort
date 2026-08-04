@@ -39,7 +39,7 @@ export const mainRoutes: Routes = [
   {
     path: 'apps/clubgen',
     loadChildren: () =>
-      import('./app-club-generator/app-club-generator.module').then(
+      import('./features/app-cp-any-club-generator/app-club-generator.module').then(
         (m) => m.AppClubGeneratorModule
       ),
   },
@@ -96,7 +96,7 @@ export const mainRoutes: Routes = [
   {
     path: 'apps/acpa',
     loadChildren: () =>
-      import('./app-acpa-generator/app-acpa-generator.module').then(
+      import('./features/app-cp2020-acpa-generator/app-acpa-generator.module').then(
         (m) => m.AppAcpaGeneratorModule
       ),
   },
@@ -138,7 +138,7 @@ export const mainRoutes: Routes = [
   {
     path: 'apps/druglab',
     loadChildren: () =>
-      import('./app-drug-lab/app-drug-lab.module').then(
+      import('./features/app-cp2020-drug-lab/app-drug-lab.module').then(
         (m) => m.AppDrugLabModule
       ),
   },
@@ -152,7 +152,7 @@ export const mainRoutes: Routes = [
   {
     path: 'apps/ganggen',
     loadChildren: () =>
-      import('./app-gang-generator/app-gang-generator.module').then(
+      import('./features/app-cp-any-gang-generator/app-gang-generator.module').then(
         (m) => m.AppGangGeneratorModule
       ),
   },
@@ -193,7 +193,7 @@ export const mainRoutes: Routes = [
   {
     path: 'apps/headlines',
     loadChildren: () =>
-      import('./app-news-headlines/app-news-headlines.module').then(
+      import('./features/app-cp-any-news-headlines/app-news-headlines.module').then(
         (m) => m.AppNewsHeadlinesModule
       ),
   },

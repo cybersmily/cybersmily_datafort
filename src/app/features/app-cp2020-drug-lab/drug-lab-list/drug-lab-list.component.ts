@@ -1,8 +1,7 @@
 import { faUndo, faTrash, faFilePdf } from '@fortawesome/free-solid-svg-icons';
-import { DruglabToPDF } from './../../shared/models/pdf/druglab-to-pdf';
-import { Cp2020DrugList } from './../../shared/models/drug/cp2020-drug-list';
-import { Component, OnInit, Input, Output, EventEmitter, ViewChild, ElementRef } from '@angular/core';
-import * as jsPDF from 'jspdf';
+import { DruglabToPDF } from '../../../shared/models/pdf/druglab-to-pdf';
+import { Cp2020DrugList } from '../../../shared/models/drug/cp2020-drug-list';
+import { Component, OnInit, input, output, ViewChild, ElementRef } from '@angular/core';
 
 @Component({
     selector: 'cs-drug-lab-list',
@@ -15,17 +14,11 @@ export class DrugLabListComponent implements OnInit {
   faTrash = faTrash;
   faFilePdf = faFilePdf;
 
-  @Input()
-  drugList: Cp2020DrugList = new Cp2020DrugList();
+  drugList = input<Cp2020DrugList>(new Cp2020DrugList());
 
-  @Output()
-  selectItem: EventEmitter<number> = new EventEmitter<number>();
-
-  @Output()
-  deleteItem: EventEmitter<number> = new EventEmitter<number>();
-
-  @Output()
-  resetList: EventEmitter<boolean> = new EventEmitter<boolean>();
+  selectItem = output<number>();
+  deleteItem = output<number>();
+  resetList = output<boolean>();
 
   @ViewChild('pdfContent', {static: false})
   pdfContent: ElementRef;
@@ -46,7 +39,7 @@ export class DrugLabListComponent implements OnInit {
   }
 
   saveToPDF() {
-    this.pdf.generatePdf(this.drugList);
+    this.pdf.generatePdf(this.drugList());
   }
 
   reset() {

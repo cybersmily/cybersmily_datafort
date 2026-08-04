@@ -1,9 +1,9 @@
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { DataService } from './../../shared/services/file-services';
-import { DrugLabListComponent } from './../drug-lab-list/drug-lab-list.component';
-import { DrugLabGeneratorComponent } from './../drug-lab-generator/drug-lab-generator.component';
-import { CommonUiModule } from './../../shared/modules/common-ui/common-ui.module';
-import { SeoService } from './../../shared/services/seo/seo.service';
+import { DataService } from '../../../shared/services/file-services';
+import { DrugLabListComponent } from '../drug-lab-list/drug-lab-list.component';
+import { DrugLabGeneratorComponent } from '../drug-lab-generator/drug-lab-generator.component';
+import { CommonUiModule } from '../../../shared/modules/common-ui/common-ui.module';
+import { SeoService } from '../../../shared/services/seo/seo.service';
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { DrugLabMainComponent } from './drug-lab-main.component';

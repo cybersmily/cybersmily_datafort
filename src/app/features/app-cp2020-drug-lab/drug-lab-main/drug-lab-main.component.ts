@@ -1,6 +1,6 @@
-import { SeoService } from './../../shared/services/seo/seo.service';
-import { Cp2020Drug, CpDrug, Cp2020DrugList } from './../../shared/models/drug';
-import { Component, OnInit } from '@angular/core';
+import { SeoService } from '../../../shared/services/seo/seo.service';
+import { Cp2020Drug, CpDrug, Cp2020DrugList } from '../../../shared/models/drug';
+import { Component, OnInit, inject } from '@angular/core';
 
 @Component({
     selector: 'cs-drug-lab-main',
@@ -14,8 +14,9 @@ export class DrugLabMainComponent implements OnInit {
   list: Cp2020DrugList = new Cp2020DrugList();
   selectedIndex: number;
   key = 'CS_LabList';
+  private seo: SeoService = inject(SeoService);
 
-  constructor(private seo: SeoService) { }
+  constructor() { }
 
   ngOnInit() {
     this.seo.updateMeta(
@@ -36,6 +37,11 @@ export class DrugLabMainComponent implements OnInit {
   delete(index: number) {
     this.list.remove(index);
     window.localStorage[this.key] = JSON.stringify(this.list.items);
+  }
+
+  reset(): void {
+    this.selectedDrug = new Cp2020Drug();
+    this.selectedIndex = null;
   }
 
   resetDrugList(reset: boolean) {

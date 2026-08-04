@@ -9,7 +9,7 @@
 <div class="row">
   <div class="col">
     <accordion>
-      @for (item of drugList.items; track item; let i = $index) {
+      @for (item of drugList().items; track $index; let i = $index) {
         <accordion-group class="col-12" >
           <div accordion-heading>
             {{item.name}}

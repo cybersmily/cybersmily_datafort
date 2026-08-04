@@ -11,7 +11,7 @@ import { AppMaxmetalModule } from './app-maxmetal/app-maxmetal.module';
 import { AppNetrunModule } from './app-netrun/app-netrun.module';
 import { AppFixerCalcModule } from './app-fixer-calc/app-fixer-calc.module';
 import { AppDeckManagerModule } from './app-deck-manager/app-deck-manager.module';
-import { AppDrugLabModule } from './app-drug-lab/app-drug-lab.module';
+import { AppDrugLabModule } from './features/app-cp2020-drug-lab/app-drug-lab.module';
 import { AppFashionGeneratorModule } from './app-fashion-generator/app-fashion-generator.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { CommonUiModule } from './shared/modules/common-ui/common-ui.module';
