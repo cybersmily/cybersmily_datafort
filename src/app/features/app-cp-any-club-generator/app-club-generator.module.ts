@@ -1,4 +1,4 @@
-import { ClubGeneratorModule } from './../shared/modules/club-generator/club-generator.module';
+import { ClubGeneratorModule } from '../../shared/modules/club-generator/club-generator.module';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 

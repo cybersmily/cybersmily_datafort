@@ -1,7 +1,5 @@
-import { Club } from './../../models/club';
 import { faDice, faTrash } from '@fortawesome/free-solid-svg-icons';
-import { DiceService } from './../../../../services/dice/dice.service';
-import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, input, OnInit, output } from '@angular/core';
 import { Clubber } from '../../models';
 
 @Component({
@@ -14,15 +12,10 @@ export class ClubberDisplayComponent implements OnInit {
   faDice = faDice;
   faTrash = faTrash;
 
-  @Input()
-  clubbers: Array<Clubber> = new Array<Clubber>();
+  clubbers = input<Array<Clubber>>(new Array<Clubber>());
+  updateClubbers =output<Array<Clubber>>();
 
-  @Output()
-  updateClubbers: EventEmitter<Array<Clubber>> = new EventEmitter<
-    Array<Clubber>
-  >();
-
-  constructor(private dice: DiceService) {}
+  constructor() {}
 
   ngOnInit(): void {}
 

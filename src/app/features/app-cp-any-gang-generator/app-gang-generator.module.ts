@@ -1,4 +1,4 @@
-import { GangGeneratorModule } from './../shared/modules/gang-generator/gang-generator.module';
+import { GangGeneratorModule } from '../../shared/modules/gang-generator/gang-generator.module';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 

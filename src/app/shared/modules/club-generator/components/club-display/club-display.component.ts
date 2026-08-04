@@ -1,10 +1,10 @@
 import { ClubPdfGeneratorService } from './../../services/clubb-pdf-generator/club-pdf-generator.service';
 import { ClubNameGeneratorService } from './../../services/clubb-name-generator/club-name-generator.service';
-import { first, last, take, takeLast, forkJoin } from 'rxjs';
+import { first, forkJoin } from 'rxjs';
 import { Club } from './../../models/club';
 import { ClubGeneratorService } from './../../services';
 import { faDice, faTrash, faFilePdf } from '@fortawesome/free-solid-svg-icons';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 
 @Component({
     selector: 'cs-club-display',
@@ -24,11 +24,11 @@ export class ClubDisplayComponent implements OnInit {
   get isDisabled(): boolean {
     return !this.clubs || this.clubs?.length < 1;
   }
+  private clubGenerator = inject(ClubGeneratorService);
+  private clubNameGenerator = inject(ClubNameGeneratorService);
+  private pdfGenerator = inject(ClubPdfGeneratorService);
 
   constructor(
-    private clubGenerator: ClubGeneratorService,
-    private clubNameGenerator: ClubNameGeneratorService,
-    private pdfGenerator: ClubPdfGeneratorService
   ) {}
 
   ngOnInit(): void {}

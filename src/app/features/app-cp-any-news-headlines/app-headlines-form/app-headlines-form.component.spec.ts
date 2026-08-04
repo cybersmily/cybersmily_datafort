@@ -1,5 +1,5 @@
-import { DiceService } from './../../shared/services/dice/dice.service';
-import { DataService } from './../../shared/services/file-services';
+import { DiceService } from '../../../shared/services/dice/dice.service';
+import { DataService } from '../../../shared/services/file-services';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
