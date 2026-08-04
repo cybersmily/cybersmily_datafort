@@ -10,7 +10,7 @@ import {
   Cp2020ACPALocations,
 } from './../../models';
 import { faTrash, faPlus } from '@fortawesome/free-solid-svg-icons';
-import { Component, Input, OnInit, TemplateRef } from '@angular/core';
+import { Component, input, inject, OnInit, TemplateRef } from '@angular/core';
 
 @Component({
     selector: 'cs-cp2020-acpa-location-editor',
@@ -22,13 +22,12 @@ export class Cp2020AcpaLocationEditorComponent implements OnInit {
   faTrash = faTrash;
   faPlus = faPlus;
 
+  attributeData = input<AcpaAttributeData>();
+  isDisabled = input<boolean>(false);  
+  private modalService = inject(BsModalService);
+  private acpaBuilderService = inject(Cp2020ACPABuilderService);
+
   acpalocations$: Observable<Cp2020ACPALocations>;
-
-  @Input()
-  attributeData: AcpaAttributeData;
-
-  @Input()
-  isDisabled: boolean = false;
 
   modalRef: BsModalRef;
   config = {
@@ -45,10 +44,7 @@ export class Cp2020AcpaLocationEditorComponent implements OnInit {
   ACPAEnclosure = ACPAEnclosure;
   isWad = false;
 
-  constructor(
-    private modalService: BsModalService,
-    private acpaBuilderService: Cp2020ACPABuilderService
-  ) {}
+  constructor() {}
 
   ngOnInit(): void {
     this.acpalocations$ = this.acpaBuilderService.acpa.pipe(
@@ -131,5 +127,9 @@ export class Cp2020AcpaLocationEditorComponent implements OnInit {
 
   removeLimb(locationName: string, index: number): void {
     this.acpaBuilderService.removeLimb(locationName, index);
+  }
+
+  updateLocations(): void {
+    console.warn('updateLocations is not implemented yet');
   }
 }

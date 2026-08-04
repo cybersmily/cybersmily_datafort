@@ -3,7 +3,7 @@ import { Observable } from 'rxjs';
 import { Cp2020ACPADataAttributesService } from './../../services/cp2020-acpa-data-attrbutes/cp2020-acpa-data-attributes.service';
 import { ACPAEnclosure } from './../../enums/acpa-enclossure';
 import { Cp2020ACPAWeapon, Cp2020ACPAComponent } from '../../models';
-import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, input, OnInit, output, inject } from '@angular/core';
 
 @Component({
     selector: 'cs-cp2020-acpa-select-equipment',
@@ -20,19 +20,14 @@ export class Cp2020AcpaSelectEquipmentComponent implements OnInit {
 
   selectedOption = { type: '', category: '' };
 
-  @Input()
-  location = '';
+  location = input<string>('');
+  enclosureType = input<ACPAEnclosure>(ACPAEnclosure.internal);
+  availableSpaces = input<number>(0);
 
-  @Input()
-  enclosureType: ACPAEnclosure = ACPAEnclosure.internal;
+  chooseEquipment = output<Cp2020ACPAWeapon | Cp2020ACPAComponent>();
+  private acpaDataService = inject(Cp2020ACPADataAttributesService);
 
-  @Input()
-  availableSpaces: number;
-
-  @Output()
-  chooseEquipment = new EventEmitter<Cp2020ACPAWeapon | Cp2020ACPAComponent>();
-
-  constructor(private acpaDataService: Cp2020ACPADataAttributesService) {}
+  constructor() {}
 
   ngOnInit(): void {
     this.weaponCategories$ = this.acpaDataService
@@ -74,20 +69,20 @@ export class Cp2020AcpaSelectEquipmentComponent implements OnInit {
   filterList(
     list: Array<Cp2020ACPAComponent | Cp2020ACPAWeapon>
   ): Array<Cp2020ACPAComponent | Cp2020ACPAWeapon> {
-    const location = this.location.includes('arm')
+    const location = this.location().includes('arm')
       ? 'arm'
-      : this.location.includes('leg')
+      : this.location().includes('leg')
       ? 'leg'
-      : this.location;
+      : this.location();
     let results = new Array<Cp2020ACPAWeapon | Cp2020ACPAComponent>();
-    switch (this.enclosureType) {
+    switch (this.enclosureType()) {
       case ACPAEnclosure.internal:
         results = list.filter(
           (item) =>
             (item?.internal?.includes(location) ||
               item?.internal?.includes('any')) &&
             item.spaces > 0 &&
-            item.spaces <= this.availableSpaces
+            item.spaces <= this.availableSpaces()
         );
         break;
       case ACPAEnclosure.external:
@@ -96,7 +91,7 @@ export class Cp2020AcpaSelectEquipmentComponent implements OnInit {
             (item?.external?.includes(location) ||
               item?.external?.includes('any')) &&
             item.spaces > 0 &&
-            item.spaces <= this.availableSpaces
+            item.spaces <= this.availableSpaces()
         );
         break;
       case ACPAEnclosure.carried:

@@ -47,7 +47,7 @@
       @for (
         comp of componentList | filter: 'category':selectedOption.category
         ; track
-        comp) {
+        $index) {
         <div
           class="row small csd-acpa-equip"
           (click)="selectEquipment(comp)"
@@ -76,8 +76,7 @@
     <div class="col-12">
       @for (
         wpn of weaponList | filter: 'category':selectedOption.category
-        ; track
-        wpn) {
+        ; track $index) {
         <div
           class="row csd-acpa-equip mb-1 mt-1"
           title="{{ wpn?.source?.book | sourcebook }} pg.{{ wpn?.source?.page }}"
@@ -110,7 +109,7 @@
 @if (selectedOption.type == 'customWeapon') {
   <div>
     <cs-cp2020-acpa-weapon-editor
-      [enclosureType]="enclosureType"
+      [enclosureType]="enclosureType()"
       (updateWeapon)="selectEquipment($event)"
     ></cs-cp2020-acpa-weapon-editor>
   </div>
@@ -119,7 +118,6 @@
 @if (selectedOption.type == 'customComponent') {
   <div>
     <cs-cp2020-acpa-equipment-editor
-      [enclosureType]="enclosureType"
       (updateEquipment)="selectEquipment($event)"
     ></cs-cp2020-acpa-equipment-editor>
   </div>

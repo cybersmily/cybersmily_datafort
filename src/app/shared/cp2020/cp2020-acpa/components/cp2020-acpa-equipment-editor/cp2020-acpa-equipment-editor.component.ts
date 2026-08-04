@@ -1,6 +1,6 @@
 import { faSave } from '@fortawesome/free-solid-svg-icons';
 import { Cp2020ACPAComponent } from './../../models/cp2020-acpa-component';
-import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, input, OnInit, output } from '@angular/core';
 
 @Component({
     selector: 'cs-cp2020-acpa-equipment-editor',
@@ -11,17 +11,14 @@ import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
 export class Cp2020AcpaEquipmentEditorComponent implements OnInit {
   faSave = faSave;
 
-  @Input()
-  acpaComponent: Cp2020ACPAComponent;
-
-  @Output()
-  updateEquipment: EventEmitter<Cp2020ACPAComponent> = new EventEmitter<Cp2020ACPAComponent>();
+  acpaComponent = input<Cp2020ACPAComponent>();
+  updateEquipment = output<Cp2020ACPAComponent>();
 
   currComponent: Cp2020ACPAComponent = new Cp2020ACPAComponent();
 
   constructor() {
     if (this.acpaComponent) {
-      this.currComponent = new Cp2020ACPAComponent(this.acpaComponent);
+      this.currComponent = new Cp2020ACPAComponent(this.acpaComponent());
     }
   }
 

@@ -1,11 +1,11 @@
-import { SeoService } from './../../shared/services/seo/seo.service';
-import { Cp2020ACPAPdfService } from './../../shared/cp2020/cp2020-acpa/services/cp2020-acpa-pdf/cp2020-acpa-pdf.service';
-import { Cp2020ACPA } from './../../shared/cp2020/cp2020-acpa/models/cp2020-acpa';
-import { SaveFileService } from './../../shared/services/file-services/save-file/save-file.service';
-import { FileLoaderService } from './../../shared/services/file-services/file-loader/file-loader.service';
-import { Cp2020ACPABuilderService } from './../../shared/cp2020/cp2020-acpa/services/cp2020-acpa-builder/cp2020-acpa-builder.service';
+import { SeoService } from '../../../shared/services/seo/seo.service';
+import { Cp2020ACPAPdfService } from '../../../shared/cp2020/cp2020-acpa/services/cp2020-acpa-pdf/cp2020-acpa-pdf.service';
+import { Cp2020ACPA } from '../../../shared/cp2020/cp2020-acpa/models/cp2020-acpa';
+import { SaveFileService } from '../../../shared/services/file-services/save-file/save-file.service';
+import { FileLoaderService } from '../../../shared/services/file-services/file-loader/file-loader.service';
+import { Cp2020ACPABuilderService } from '../../../shared/cp2020/cp2020-acpa/services/cp2020-acpa-builder/cp2020-acpa-builder.service';
 import { faUpload, faFilePdf, faSave } from '@fortawesome/free-solid-svg-icons';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 
 @Component({
     selector: 'cs-acpa-generator-main',
@@ -18,13 +18,13 @@ export class AcpaGeneratorMainComponent implements OnInit {
   faSave = faSave;
   faFilePdf = faFilePdf;
   currACPA = new Cp2020ACPA();
+    private acpaBuilder = inject(Cp2020ACPABuilderService);
+    private fileLoaderService = inject(FileLoaderService);
+    private saveFileService = inject(SaveFileService);
+    private acpaPdfService = inject(Cp2020ACPAPdfService);
+    private seo = inject(SeoService);
 
   constructor(
-    private acpaBuilder: Cp2020ACPABuilderService,
-    private fileLoaderService: FileLoaderService,
-    private saveFileService: SaveFileService,
-    private acpaPdfService: Cp2020ACPAPdfService,
-    private seo: SeoService
   ) { }
 
   ngOnInit(): void {

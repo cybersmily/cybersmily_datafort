@@ -5,7 +5,7 @@ import { Cp2020ACPAComponent } from './../../models/cp2020-acpa-component';
 import { map } from 'rxjs/operators';
 import { Cp2020ACPABuilderService } from './../../services/cp2020-acpa-builder/cp2020-acpa-builder.service';
 import { Observable } from 'rxjs';
-import { Component, Input, OnInit, TemplateRef } from '@angular/core';
+import { Component, input, OnInit, TemplateRef } from '@angular/core';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 
 @Component({
@@ -29,8 +29,7 @@ export class Cp2020AcpaCarriedEditorComponent implements OnInit {
     class: 'modal-dialog-centered modal-lg',
   };
 
-  @Input()
-  isDisabled: boolean = false;
+  isDisabled = input<boolean>(false);
 
   constructor(
     private acpaBuilderService: Cp2020ACPABuilderService,

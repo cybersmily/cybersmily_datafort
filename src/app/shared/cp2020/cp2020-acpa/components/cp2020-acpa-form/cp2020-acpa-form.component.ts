@@ -15,7 +15,7 @@ import { Cp2020ACPABuilderService } from '../../services/cp2020-acpa-builder/cp2
 import { Cp2020ACPA, ACPA } from '../../models';
 import { Cp2020ACPADataAttributesService } from '../../services/cp2020-acpa-data-attrbutes/cp2020-acpa-data-attributes.service';
 import { AcpaAttributeData } from '../../models/acpa-attribute-data';
-import { Component, OnInit, TemplateRef } from '@angular/core';
+import { Component, OnInit, TemplateRef, inject } from '@angular/core';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 
 @Component({
@@ -29,6 +29,11 @@ export class Cp2020AcpaFormComponent implements OnInit {
   faTrash = faTrash;
   faRedo = faRedo;
   faSearch = faSearch;
+  
+  private modalService = inject(BsModalService);
+  private attributesService = inject(Cp2020ACPADataAttributesService);
+  private acpaBuilderService = inject(Cp2020ACPABuilderService);
+  private dataService = inject(DataService);
 
   attributeData: AcpaAttributeData = {
     chassis: [],
@@ -63,12 +68,7 @@ export class Cp2020AcpaFormComponent implements OnInit {
     );
   }
 
-  constructor(
-    private modalService: BsModalService,
-    private attributesService: Cp2020ACPADataAttributesService,
-    private acpaBuilderService: Cp2020ACPABuilderService,
-    private dataService: DataService
-  ) {}
+  constructor() {}
 
   ngOnInit(): void {
     this.currACPA$ = this.attributesService.getData().pipe(

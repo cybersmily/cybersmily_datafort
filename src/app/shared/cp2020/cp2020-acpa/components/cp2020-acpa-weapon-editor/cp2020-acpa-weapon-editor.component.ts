@@ -1,7 +1,7 @@
 import { faSave } from '@fortawesome/free-solid-svg-icons';
 import { ACPAEnclosure } from './../../enums/acpa-enclossure';
 import { Cp2020ACPAWeapon } from './../../models/cp2020-acpa-weapon';
-import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, input, OnInit, output } from '@angular/core';
 
 @Component({
     selector: 'cs-cp2020-acpa-weapon-editor',
@@ -12,14 +12,9 @@ import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
 export class Cp2020AcpaWeaponEditorComponent implements OnInit {
   faSave = faSave;
 
-  @Input()
-  acpaWeapon: Cp2020ACPAWeapon;
-
-  @Input()
-  enclosureType: ACPAEnclosure = ACPAEnclosure.internal;
-
-  @Output()
-  updateWeapon: EventEmitter<Cp2020ACPAWeapon> = new EventEmitter<Cp2020ACPAWeapon>();
+  acpaWeapon = input<Cp2020ACPAWeapon>();
+  enclosureType = input<ACPAEnclosure>(ACPAEnclosure.internal);
+  updateWeapon = output<Cp2020ACPAWeapon>();
 
   currWeapon: Cp2020ACPAWeapon = new Cp2020ACPAWeapon();
 
@@ -27,13 +22,13 @@ export class Cp2020AcpaWeaponEditorComponent implements OnInit {
 
   ngOnInit(): void {
     if (this.acpaWeapon) {
-      this.currWeapon = new Cp2020ACPAWeapon(this.acpaWeapon);
+      this.currWeapon = new Cp2020ACPAWeapon(this.acpaWeapon());
     }
     this.currWeapon.spaces = 1;
   }
 
   save(): void {
-    this.currWeapon.enclosed = this.enclosureType;
+    this.currWeapon.enclosed = this.enclosureType();
     this.currWeapon.category = 'customWeapon';
     this.currWeapon.spaces =
       this.currWeapon.spaces < 1 ? 1 : this.currWeapon.spaces;
