@@ -117,7 +117,7 @@ export const mainRoutes: Routes = [
   {
     path: 'apps/cmbtzone',
     loadChildren: () =>
-      import('./app-cmbt-zone-generator/app-cmbt-zone-generator.module').then(
+      import('./features/app-cp-any-cmbt-zone-generator/app-cmbt-zone-generator.module').then(
         (m) => m.AppCmbtZoneGeneratorModule
       ),
   },
@@ -145,7 +145,7 @@ export const mainRoutes: Routes = [
   {
     path: 'apps/deckmgr',
     loadChildren: () =>
-      import('./app-deck-manager/app-deck-manager.module').then(
+      import('./features/app-cp2020-deck-manager/app-deck-manager.module').then(
         (m) => m.AppDeckManagerModule
       ),
   },
