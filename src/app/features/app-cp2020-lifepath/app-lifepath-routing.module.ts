@@ -1,4 +1,4 @@
-import { LifepathGeneratorComponent } from './../app-lifepath/lifepath-generator/lifepath-generator.component';
+import { LifepathGeneratorComponent } from './lifepath-generator/lifepath-generator.component';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 

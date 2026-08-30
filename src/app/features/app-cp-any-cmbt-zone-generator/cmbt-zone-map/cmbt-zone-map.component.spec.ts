@@ -1,9 +1,9 @@
-import { CmbtZoneBlockService } from './../../shared/services/cmbt-zone/cmbt-zone-block.service';
-import { CmbtZoneStreetObjectService } from './../../shared/services/cmbt-zone/cmbt-zone-street-object.service';
-import { CmbtZoneBuildingService } from './../../shared/services/cmbt-zone/cmbt-zone-building.service';
+import { CmbtZoneBlockService } from '../../../shared/services/cmbt-zone/cmbt-zone-block.service';
+import { CmbtZoneStreetObjectService } from '../../../shared/services/cmbt-zone/cmbt-zone-street-object.service';
+import { CmbtZoneBuildingService } from '../../../shared/services/cmbt-zone/cmbt-zone-building.service';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { DiceService } from './../../shared/services/dice/dice.service';
-import { DataService } from './../../shared/services/file-services';
+import { DiceService } from '../../../shared/services/dice/dice.service';
+import { DataService } from '../../../shared/services/file-services';
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { CmbtZoneMapComponent } from './cmbt-zone-map.component';

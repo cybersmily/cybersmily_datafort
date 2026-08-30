@@ -1,7 +1,7 @@
 import { faFile, faFilePdf } from '@fortawesome/free-solid-svg-icons';
-import { JsonDataFiles } from './../../shared/services/file-services';
-import { SeoService } from './../../shared/services/seo/seo.service';
-import { SaveFileService } from './../../shared/services/file-services';
+import { JsonDataFiles } from '../../../shared/services/file-services';
+import { SeoService } from '../../../shared/services/seo/seo.service';
+import { SaveFileService } from '../../../shared/services/file-services';
 import {
   LifepathData,
   LifepathSource,
@@ -11,8 +11,8 @@ import {
   LifepathFamily,
   LifepathEventsList,
   LifepathEthnicity,
-} from '../../shared/cp2020/cp2020-lifepath/models';
-import { DataService } from './../../shared/services/file-services';
+} from '../../../shared/cp2020/cp2020-lifepath/models';
+import { DataService } from '../../../shared/services/file-services';
 import { Component, OnInit } from '@angular/core';
 
 @Component({

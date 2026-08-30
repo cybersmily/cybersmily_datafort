@@ -60,7 +60,7 @@ export const mainRoutes: Routes = [
   {
     path: 'apps/lifepath',
     loadChildren: () =>
-      import('./app-lifepath/app-lifepath.module').then(
+      import('./features/app-cp2020-lifepath/app-lifepath.module').then(
         (m) => m.AppLifepathModule
       ),
   },

@@ -1,15 +1,15 @@
-import { CMBT_ZONE_EVENT_TIME } from './../../shared/models/cmbtzone/cmb-zone-event-time';
-import { CmbtZoneEventService } from './../../shared/services/cmbt-zone/cmbt-zone-event.service';
-import { CmbtZoneToPDF } from './../../shared/models/pdf/cmbt-zone-to-pdf';
-import { CmbtZoneBlockService } from './../../shared/services/cmbt-zone/cmbt-zone-block.service';
-import { CmbtZoneBuildingService } from './../../shared/services/cmbt-zone/cmbt-zone-building.service';
-import { CmbtZoneStreetObjectService } from '../../shared/services/cmbt-zone/cmbt-zone-street-object.service';
+import { CMBT_ZONE_EVENT_TIME } from '../../../shared/models/cmbtzone/cmb-zone-event-time';
+import { CmbtZoneEventService } from '../../../shared/services/cmbt-zone/cmbt-zone-event.service';
+import { CmbtZoneToPDF } from '../../../shared/models/pdf/cmbt-zone-to-pdf';
+import { CmbtZoneBlockService } from '../../../shared/services/cmbt-zone/cmbt-zone-block.service';
+import { CmbtZoneBuildingService } from '../../../shared/services/cmbt-zone/cmbt-zone-building.service';
+import { CmbtZoneStreetObjectService } from '../../../shared/services/cmbt-zone/cmbt-zone-street-object.service';
 import { faDice, faFilePdf } from '@fortawesome/free-solid-svg-icons';
-import { DiceService } from './../../shared/services/dice/dice.service';
+import { DiceService } from '../../../shared/services/dice/dice.service';
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
-import { CmbtZoneBlock, CmbtZonePath, CmbtZoneBuilding, CmbtZoneBuildingType } from './../../shared/models/cmbtzone/cmbt-zone-block';
-import { Coord } from './../../app-netrun/models';
-import { CmbtZoneEvent } from './../../shared/models/cmbtzone/cmbt-zone-event';
+import { CmbtZoneBlock, CmbtZonePath, CmbtZoneBuilding, CmbtZoneBuildingType } from '../../../shared/models/cmbtzone/cmbt-zone-block';
+import { Coord } from '../../../app-netrun/models';
+import { CmbtZoneEvent } from '../../../shared/models/cmbtzone/cmbt-zone-event';
 
 @Component({
     selector: 'cs-cmbt-zone-map',
