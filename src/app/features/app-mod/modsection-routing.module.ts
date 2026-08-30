@@ -7,6 +7,7 @@ const modRoutes: Routes = [
   {path: '', children: [
     {path: 'money', component: ArticleComponent},
     {path: 'cbp', component: ArticleComponent},
+    {path: 'cops', component: ArticleComponent},
     {path: 'fumble', component: ArticleComponent},
     {path: 'actions', component: ArticleComponent},
     {path: 'ip', component: ArticleComponent},

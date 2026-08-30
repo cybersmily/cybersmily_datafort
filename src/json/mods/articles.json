@@ -44,11 +44,18 @@
       "description":"These are some modificatoins to how to use LUCK in the game."
     },
     "medtechs":{
-      "name":"Medtechs",
+      "name":"New Roles - Medtechs",
       "title":"Alternative MedTech Careers",
       "html":"medtechs",
       "updated":"2001",
       "description":"Here are some additional careers that fall within the MedTech career."
+    },
+    "cops":{
+      "name":"New Roles - Cops",
+      "title":"Alternative Cop Careers",
+      "html":"cops",
+      "updated":"2026",
+      "description":"Here are some additional careers that fall within the Cop career."
     },
     "nr":{
       "name":"Quick NR",

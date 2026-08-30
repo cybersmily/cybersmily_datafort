@@ -125,11 +125,6 @@ export class TopNavLinks {
           desc: 'Character generation system using points to distribute to attributes, skills, and gear for Cyberpunk 2020.',
         },
         {
-          title: 'Cop subroles',
-          link: 'mods/coproles',
-          desc: 'New Cop roles for Cyberpunk 2020.',
-        },
-        {
           title: 'Fumble',
           link: 'mods/fumble',
           desc: 'Optional rules for how to handle fumbles in Cyberpunk 2020.',
@@ -150,7 +145,12 @@ export class TopNavLinks {
           desc: 'Different system of how to use the LUCK stat.',
         },
         {
-          title: 'Medtechs',
+          title: 'New Roles - Cops',
+          link: 'mods/cops',
+          desc: 'New Cop roles for Cyberpunk 2020.',
+        },
+        {
+          title: 'New Roles - Medtech',
           link: 'mods/medtechs',
           desc: 'New Medtechie roles for Cyberpunk 2020.',
         },
