@@ -1,6 +1,6 @@
 <div>
   <div class="bg-secondary text-light text-uppercase row font-weight-bold">
-    @for (col of columnsParameters; track col) {
+    @for (col of columnsParameters; track $index) {
       <div
         [ngClass]="col.headerClass"
         class="p-0 p-md-1 p-lg-2"
@@ -15,7 +15,7 @@
     }
   </div>
   <div class="text-xsmall row">
-    @for (col of columnsParameters; track col) {
+    @for (col of columnsParameters; track $index) {
       <div
         [ngClass]="col.class"
         class="p-0 p-md-1 p-lg-2"
@@ -27,7 +27,7 @@
             class="w-100"
             >
             <option [value]="''">All</option>
-            @for (entry of col.filterValues; track entry) {
+            @for (entry of col.filterValues; track  $index) {
               <option [value]="entry.key">
                 {{ entry.value }}
               </option>
@@ -59,7 +59,7 @@
     | sourcebookFilter : sourceFilter
     | orderby : sortOrder
     ; track
-    entry) {
+     $index) {
     <div
     [ngClass]="{
       'border-bottom border-dark row': true,
@@ -67,7 +67,7 @@
     }"
       (click)="rowClick(entry)"
       >
-      @for (col of columnsParameters; track col) {
+      @for (col of columnsParameters; track  $index) {
         @if (!col.isSourcebook) {
           <div
             [ngClass]="col.class"
@@ -85,7 +85,7 @@
               </div>
             } @else {
               <ul>
-                @for (item of entry[col.property]; track item) {
+                @for (item of entry[col.property]; track  $index) {
                   <li>
                     {{ convertItem(item) }}
                   </li>
