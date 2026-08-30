@@ -39,7 +39,7 @@
       class="w-100"
       type="text"
       placeholder="Enter name..."
-      [(ngModel)]="currArmor.name"
+      [(ngModel)]="currArmor().name"
       [typeahead]="armorDataList"
       typeaheadOptionField="name"
       (typeaheadOnSelect)="setDetails(armorDataList)"
@@ -54,7 +54,7 @@
         id="csdCalcCost"
         type="checkbox"
         name="csdCalcCost"
-        [(ngModel)]="currArmor.isCalculatedCost"
+        [(ngModel)]="currArmor().isCalculatedCost"
         (change)="calculateCostWtEV()"
         title="Calculate the cost of the piece of clothing."
       />
@@ -65,24 +65,24 @@
 <div class="row">
   <div class="col-6 col-md-4 order-1">
     Cost:
-    @if (!currArmor?.isCalculatedCost) {
+    @if (!currArmor()?.isCalculatedCost) {
     <input
       id="csdInputCost"
       type="number"
       class="csd-number w-50"
-      [(ngModel)]="currArmor.cost"
+      [(ngModel)]="currArmor().cost"
       (change)="update()"
     />
     }
-    @if (currArmor?.isCalculatedCost) {
+    @if (currArmor()?.isCalculatedCost) {
     <span class="csd-number">{{
-      currArmor.cost | number
+      currArmor().cost | number
       }}</span>
     }eb
   </div>
   <div class="col-12 col-md-5 text-capitalize order-3 order-md-2">
     Weight:
-    @if (!currArmor?.isCalculatedCost) {
+    @if (!currArmor()?.isCalculatedCost) {
     <select
       id="csdSelectedWeight"
       [(ngModel)]="selectedWeight"
@@ -94,7 +94,7 @@
       <option value="hvy">Heavy</option>
     </select>
     }
-    @if (currArmor?.isCalculatedCost) {
+    @if (currArmor()?.isCalculatedCost) {
     <span class="ps-2">{{
       currWeight
       }}</span>
@@ -102,18 +102,18 @@
   </div>
   <div class="col-6 col-md-3 order-2 order-md-3">
     EV:
-    @if (!currArmor?.isCalculatedCost) {
+    @if (!currArmor()?.isCalculatedCost) {
     <input
       id="csdInputEV"
       type="number"
       class="csd-number"
-      [(ngModel)]="currArmor.ev"
+      [(ngModel)]="currArmor().ev"
       (change)="update()"
     />
     }
-    @if (currArmor?.isCalculatedCost) {
+    @if (currArmor()?.isCalculatedCost) {
     <span class="ps-2">{{
-      currArmor.ev
+      currArmor().ev
       }}</span>
     }
   </div>
@@ -166,10 +166,10 @@
     </select>
   </div>
 </div>
-@if (currArmor.quality?.effect) {
+@if (currArmor().quality?.effect) {
 <div class="row small">
   <div class="col-1"></div>
-  <div class="col">*{{ currArmor.quality.effect }}</div>
+  <div class="col">*{{ currArmor().quality.effect }}</div>
 </div>
 }
 <div class="row mb-2">
@@ -177,7 +177,7 @@
     <input
       id="csdCheckSkinweave"
       type="checkbox"
-      [(ngModel)]="currArmor.isSkinWeave"
+      [(ngModel)]="currArmor().isSkinWeave"
       (change)="changeSkinweave()"
     />
     Skinweave
@@ -186,18 +186,18 @@
     <input
       id="csdCheckHard"
       type="checkbox"
-      [(ngModel)]="currArmor.isHard"
+      [(ngModel)]="currArmor().isHard"
       (change)="update()"
     />
     Hard Armor
   </div>
   <div class="col-4 small g-0">
-    @if (selectedClothing?.leather || currArmor.clothes.name === '') {
+    @if (selectedClothing?.leather || currArmor().clothes.name === '') {
     <span>
       <input
         id="csdCheckLeather"
         type="checkbox"
-        [(ngModel)]="currArmor.isLeather"
+        [(ngModel)]="currArmor().isLeather"
         (change)="update()"
       />
       Leather
@@ -267,15 +267,15 @@
 <div class="row">
   <div class="col-12 col-md-2 g-0">
     SP:
-    @if (!currArmor?.isSPOverride) {
-    <select id="csdSelectedSP" [(ngModel)]="selectedSP" (change)="update()">
+    @if (!currArmor()?.isSPOverride) {
+    <select id="csdSelectedSP" [ngModel]="selectedSP()" (ngModelChange)="setSelectedSP($event)" (change)="update()">
       @for (sp of spValues; track $index) {
       <option [ngValue]="sp">{{ sp.sp }}</option>
       }
     </select>
     }
-    @if (currArmor?.isSPOverride) {
-    <input id="csdOverriddenSP" class="csd-number" type="number" [(ngModel)]="overriddenSP" (change)="update()" />
+    @if (currArmor()?.isSPOverride) {
+    <input id="csdOverriddenSP" class="csd-number" type="number" [ngModel]="overriddenSP()" (ngModelChange)="setOverriddenSP($event)" (change)="update()" />
     }
   </div>
   <div class="col-12 col-md-10">
@@ -302,11 +302,11 @@
 
     <div class="row pt-0 mt-0">
       <div class="col g-0 text-center border border-dark mt-0 ps-0 pe-0">
-        @if (currArmor.locations?.head) {
+        @if (currArmor().locations?.head) {
         <input
           id="csdHeadSP"
           type="number"
-          [(ngModel)]="currArmor.locations.head"
+          [(ngModel)]="currArmor().locations.head"
           (change)="update()"
           min="0"
           class="w-100 no-spinners text-center"
@@ -314,11 +314,11 @@
         }
       </div>
       <div class="col g-0 text-center border border-dark ps-0 pe-0">
-        @if (currArmor.locations?.torso) {
+        @if (currArmor().locations?.torso) {
         <input
           id="csdTorsoSP"
           type="number"
-          [(ngModel)]="currArmor.locations.torso"
+          [(ngModel)]="currArmor().locations.torso"
           (change)="update()"
           min="0"
           class="w-100 no-spinners text-center"
@@ -326,11 +326,11 @@
         }
       </div>
       <div class="col g-0 text-center border border-dark ps-0 pe-0">
-        @if (currArmor.locations?.rarm) {
+        @if (currArmor().locations?.rarm) {
         <input
           id="csdRArmSP"
           type="number"
-          [(ngModel)]="currArmor.locations.rarm"
+          [(ngModel)]="currArmor().locations.rarm"
           (change)="update()"
           min="0"
           class="w-100 no-spinners text-center"
@@ -338,11 +338,11 @@
         }
       </div>
       <div class="col g-0 text-center border border-dark ps-0 pe-0">
-        @if (currArmor.locations?.larm) {
+        @if (currArmor().locations?.larm) {
         <input
           id="csdLArmSP"
           type="number"
-          [(ngModel)]="currArmor.locations.larm"
+          [(ngModel)]="currArmor().locations.larm"
           (change)="update()"
           min="0"
           class="w-100 no-spinners text-center"
@@ -350,11 +350,11 @@
         }
       </div>
       <div class="col g-0 text-center border border-dark ps-0 pe-0">
-        @if (currArmor.locations?.rleg) {
+        @if (currArmor().locations?.rleg) {
         <input
           id="csdRLegSP"
           type="number"
-          [(ngModel)]="currArmor.locations.rleg"
+          [(ngModel)]="currArmor().locations.rleg"
           (change)="update()"
           min="0"
           class="w-100 no-spinners text-center"
@@ -362,11 +362,11 @@
         }
       </div>
       <div class="col g-0 text-center border border-dark ps-0 pe-0">
-        @if (currArmor.locations?.lleg) {
+        @if (currArmor().locations?.lleg) {
         <input
           id="csdLLegSP"
           type="number"
-          [(ngModel)]="currArmor.locations.lleg"
+          [(ngModel)]="currArmor().locations.lleg"
           (change)="update()"
           min="0"
           class="w-100 no-spinners text-center"
@@ -381,7 +381,7 @@
       <input
         id="csdCheckSPOverride"
         type="checkbox"
-        [(ngModel)]="currArmor.isSPOverride"
+        [(ngModel)]="currArmor().isSPOverride"
         (change)="update()"
         title="Override the dropdown and enter a custom SP value."
       />
@@ -399,7 +399,7 @@
             [checked]="getOptionValue(opt.name)"
             (change)="changeOption($event, opt)"
           />
-          {{ opt.name }} (x{{ opt.mod | armorOptionMod: currArmor.clothes.wt }})
+          {{ opt.name }} (x{{ opt.mod | armorOptionMod: currArmor().clothes.wt }})
         </div>
         }
       </div>
