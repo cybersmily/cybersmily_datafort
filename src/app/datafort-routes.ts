@@ -110,7 +110,7 @@ export const mainRoutes: Routes = [
   {
     path: 'apps/cmbttrk',
     loadChildren: () =>
-      import('./app-cmbt-track/app-cmbt-track.module').then(
+      import('./features/app-cp2020-cmbt-track/app-cmbt-track.module').then(
         (m) => m.AppCmbtTrackModule
       ),
   },
