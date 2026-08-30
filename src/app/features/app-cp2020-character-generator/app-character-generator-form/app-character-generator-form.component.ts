@@ -1,17 +1,17 @@
-import { Cp2020CyberwarePdfService } from './../../shared/cp2020/cp2020-cyberware/services/cp2020-cyberware-pdf/cp2020-cyberware-pdf.service';
-import { Cp2020GearPdfService } from './../../shared/cp2020/cp2020-gear/services/cp2020-gear-pdf/cp2020-gear-pdf.service';
-import { Cp2020WeaponSectionPdfService } from './../../shared/cp2020/cp2020weapons/services/cp2020-weapon-section-pdf/cp2020-weapon-section-pdf.service';
-import { Cp2020ContactSectionPdfService } from './../../shared/cp2020/cp2020-contacts/services/cp2020-contact-section-pdf/cp2020-contact-section-pdf.service';
+import { Cp2020CyberwarePdfService } from '../../../shared/cp2020/cp2020-cyberware/services/cp2020-cyberware-pdf/cp2020-cyberware-pdf.service';
+import { Cp2020GearPdfService } from '../../../shared/cp2020/cp2020-gear/services/cp2020-gear-pdf/cp2020-gear-pdf.service';
+import { Cp2020WeaponSectionPdfService } from '../../../shared/cp2020/cp2020weapons/services/cp2020-weapon-section-pdf/cp2020-weapon-section-pdf.service';
+import { Cp2020ContactSectionPdfService } from '../../../shared/cp2020/cp2020-contacts/services/cp2020-contact-section-pdf/cp2020-contact-section-pdf.service';
 import { Observable, first, Subject } from 'rxjs';
-import { Cp2020DeckmanagerPdfSectionService } from './../../shared/cp2020/cp2020-netrun-gear/services/cp2020-deckmanager-pdf-section/cp2020-deckmanager-pdf-section.service';
-import { Cp2020ArmorPDFSectionService } from './../../shared/cp2020/cp2020-armor/services/cp2020-armor-pdf-section/cp2020-armor-pdf-section.service';
-import { TitleValue } from './../../shared/models/title-value';
-import { Cp2020CharGenSettings } from './../../shared/cp2020/models/cp2020-char-gen-settings';
-import { SeoService } from './../../shared/services/seo/seo.service';
+import { Cp2020DeckmanagerPdfSectionService } from '../../../shared/cp2020/cp2020-netrun-gear/services/cp2020-deckmanager-pdf-section/cp2020-deckmanager-pdf-section.service';
+import { Cp2020ArmorPDFSectionService } from '../../../shared/cp2020/cp2020-armor/services/cp2020-armor-pdf-section/cp2020-armor-pdf-section.service';
+import { TitleValue } from '../../../shared/models/title-value';
+import { Cp2020CharGenSettings } from '../../../shared/cp2020/models/cp2020-char-gen-settings';
+import { SeoService } from '../../../shared/services/seo/seo.service';
 import {
   FileLoaderService,
   SaveFileService,
-} from './../../shared/services/file-services';
+} from '../../../shared/services/file-services';
 import {
   faUpload,
   faFilePdf,
@@ -21,8 +21,8 @@ import {
   faCog,
   faIdBadge
 } from '@fortawesome/free-solid-svg-icons';
-import { Cp2020PlayerCharacter } from './../../shared/models/cp2020character/cp2020-player-character';
-import { Cp2020CharacterGeneratorService } from './../../shared/services/chargen/cp2020-character-generator.service';
+import { Cp2020PlayerCharacter } from '../../../shared/models/cp2020character/cp2020-player-character';
+import { Cp2020CharacterGeneratorService } from '../../../shared/services/chargen/cp2020-character-generator.service';
 import {
   Component,
   OnInit,
@@ -30,12 +30,12 @@ import {
   ElementRef,
   TemplateRef,
 } from '@angular/core';
-import { Cp2020characterToPDF } from './../../shared/models/pdf/cp2020characterToPDF';
+import { Cp2020characterToPDF } from '../../../shared/models/pdf/cp2020characterToPDF';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
-import { Cp2020StatsSectionPdfService } from './../../shared/cp2020/cp2020-stats/services/cp2020-stats-section-pdf/cp2020-stats-section-pdf.service';
-import { Cp2020SkillSectionPdService } from './../../shared/cp2020/cp2020-skills/services/cp2020-skill-section-pdf/cp2020-skill-section-pd.service';
-import { Cp2020CharacterToFandDPDF } from './../../shared/models/pdf/cp2020-character-to-fand-d-pdf';
-import { SourcesDataService } from './../../shared/cp2020/cp2020-lifepath/services';
+import { Cp2020StatsSectionPdfService } from '../../../shared/cp2020/cp2020-stats/services/cp2020-stats-section-pdf/cp2020-stats-section-pdf.service';
+import { Cp2020SkillSectionPdService } from '../../../shared/cp2020/cp2020-skills/services/cp2020-skill-section-pdf/cp2020-skill-section-pd.service';
+import { Cp2020CharacterToFandDPDF } from '../../../shared/models/pdf/cp2020-character-to-fand-d-pdf';
+import { SourcesDataService } from '../../../shared/cp2020/cp2020-lifepath/services';
 
 @Component({
     selector: 'cs-app-character-generator-form',

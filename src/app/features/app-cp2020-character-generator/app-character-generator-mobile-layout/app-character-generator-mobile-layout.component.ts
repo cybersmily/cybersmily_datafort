@@ -1,24 +1,24 @@
 import { debounceTime, map } from 'rxjs/operators';
 import { Observable, Subject } from 'rxjs';
-import { Cp2020CyberdeckManager } from './../../shared/cp2020/cp2020-netrun-gear/models/cp2020-cyberdeck-manager';
-import { TitleValue } from './../../shared/models/title-value';
-import { SourcesDataService } from './../../shared/cp2020/cp2020-lifepath/services/sources-data.service';
-import { Cp2020CharGenSettings } from './../../shared/cp2020/models/cp2020-char-gen-settings';
-import { Cp2020ArmorBlock } from './../../shared/cp2020/cp2020-armor/models/cp2020-armor-block';
-import { Cp2020PlayerCyberList } from './../../shared/cp2020/cp2020-cyberware/models';
-import { CpPlayerWeaponList } from './../../shared/cp2020/cp2020weapons/models';
+import { Cp2020CyberdeckManager } from '../../../shared/cp2020/cp2020-netrun-gear/models/cp2020-cyberdeck-manager';
+import { TitleValue } from '../../../shared/models/title-value';
+import { SourcesDataService } from '../../../shared/cp2020/cp2020-lifepath/services/sources-data.service';
+import { Cp2020CharGenSettings } from '../../../shared/cp2020/models/cp2020-char-gen-settings';
+import { Cp2020ArmorBlock } from '../../../shared/cp2020/cp2020-armor/models/cp2020-armor-block';
+import { Cp2020PlayerCyberList } from '../../../shared/cp2020/cp2020-cyberware/models';
+import { CpPlayerWeaponList } from '../../../shared/cp2020/cp2020weapons/models';
 import {
   faDice,
   faChevronRight,
   faChevronDown,
   faIdBadge
 } from '@fortawesome/free-solid-svg-icons';
-import { Cp2020PlayerSkills } from './../../shared/cp2020/cp2020-skills/models/cp2020-player-skills';
-import { LifePathResults } from './../../shared/cp2020/cp2020-lifepath/models';
-import { Cp2020PlayerGearList } from '../../shared/cp2020/cp2020-gear/models/cp2020-player-gear-list';
-import { Cp2020StatBlock } from '../../shared/cp2020/cp2020-stats/models/cp2020-stat-block';
-import { Cp2020PlayerCharacter } from './../../shared/models/cp2020character/cp2020-player-character';
-import { Cp2020CharacterGeneratorService } from './../../shared/services/chargen/cp2020-character-generator.service';
+import { Cp2020PlayerSkills } from '../../../shared/cp2020/cp2020-skills/models/cp2020-player-skills';
+import { LifePathResults } from '../../../shared/cp2020/cp2020-lifepath/models';
+import { Cp2020PlayerGearList } from '../../../shared/cp2020/cp2020-gear/models/cp2020-player-gear-list';
+import { Cp2020StatBlock } from '../../../shared/cp2020/cp2020-stats/models/cp2020-stat-block';
+import { Cp2020PlayerCharacter } from '../../../shared/models/cp2020character/cp2020-player-character';
+import { Cp2020CharacterGeneratorService } from '../../../shared/services/chargen/cp2020-character-generator.service';
 import {
   Component,
   ViewChild,
@@ -27,9 +27,9 @@ import {
   Output,
   EventEmitter,
 } from '@angular/core';
-import { Cp2020PlayerRole } from '../../shared/cp2020/cp2020-role/models/cp2020-player-role';
-import { Cp2020Lifestyle } from './../../shared/cp2020/cp2020-lifestyle/models';
-import { Cp2020Vehicle } from './../../shared/cp2020/cp2020-vehicles/models';
+import { Cp2020PlayerRole } from '../../../shared/cp2020/cp2020-role/models/cp2020-player-role';
+import { Cp2020Lifestyle } from '../../../shared/cp2020/cp2020-lifestyle/models';
+import { Cp2020Vehicle } from '../../../shared/cp2020/cp2020-vehicles/models';
 
 @Component({
     selector: 'cs-app-character-generator-mobile-layout',

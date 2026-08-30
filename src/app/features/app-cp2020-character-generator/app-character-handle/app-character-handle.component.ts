@@ -1,5 +1,5 @@
 import { faDice } from '@fortawesome/free-solid-svg-icons';
-import { NameGeneratorService } from './../../shared/services/namegen/name-generator.service';
+import { NameGeneratorService } from '../../../shared/services/namegen/name-generator.service';
 import { Component, OnInit, input, model, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';

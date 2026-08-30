@@ -1,4 +1,4 @@
-import { CommonUiModule } from './../../shared/modules/common-ui/common-ui.module';
+import { CommonUiModule } from '../../../shared/modules/common-ui/common-ui.module';
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { AppCharacterImageComponent } from './app-character-image.component';

@@ -103,7 +103,7 @@ export const mainRoutes: Routes = [
   {
     path: 'apps/chargen',
     loadChildren: () =>
-      import('./app-character-generator/app-character-generator.module').then(
+      import('./features/app-cp2020-character-generator/app-character-generator.module').then(
         (m) => m.AppCharacterGeneratorModule
       ),
   },

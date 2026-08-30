@@ -1,5 +1,5 @@
-import { TitleValue } from './../../shared/models/title-value';
-import { Cp2020CharGenSettings } from './../../shared/cp2020/models/cp2020-char-gen-settings';
+import { TitleValue } from '../../../shared/models/title-value';
+import { Cp2020CharGenSettings } from '../../../shared/cp2020/models/cp2020-char-gen-settings';
 import {
   Component,
   Input,
