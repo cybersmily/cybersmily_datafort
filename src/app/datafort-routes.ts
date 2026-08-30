@@ -124,7 +124,7 @@ export const mainRoutes: Routes = [
   {
     path: 'apps/dfdesigner',
     loadChildren: () =>
-      import('./app-datafort-designer/app-datafort-designer.module').then(
+      import('./features/app-cp2020-datafort-designer/app-datafort-designer.module').then(
         (m) => m.AppDatafortDesignerModule
       ),
   },

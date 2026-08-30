@@ -1,4 +1,4 @@
-import { Cp2020NetrunDatafortModule } from './../shared/cp2020/cp2020-netrun-datafort/cp2020-netrun-datafort.module';
+import { Cp2020NetrunDatafortModule } from '../../shared/cp2020/cp2020-netrun-datafort/cp2020-netrun-datafort.module';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
