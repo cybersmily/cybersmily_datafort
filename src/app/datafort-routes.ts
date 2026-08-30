@@ -159,14 +159,14 @@ export const mainRoutes: Routes = [
   {
     path: 'apps/maxmetal',
     loadChildren: () =>
-      import('./app-maxmetal/app-maxmetal.module').then(
+      import('./features/app-cp2020-maxmetal/app-maxmetal.module').then(
         (m) => m.AppMaxmetalModule
       ),
   },
   {
     path: 'apps/nrtrace',
     loadChildren: () =>
-      import('./app-netrun/app-netrun.module').then((m) => m.AppNetrunModule),
+      import('./features/app-cp2020-netrun-navigator/app-netrun.module').then((m) => m.AppNetrunModule),
   },
 
   {
