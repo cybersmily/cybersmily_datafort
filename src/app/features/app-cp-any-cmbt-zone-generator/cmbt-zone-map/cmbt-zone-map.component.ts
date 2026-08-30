@@ -8,7 +8,7 @@ import { faDice, faFilePdf } from '@fortawesome/free-solid-svg-icons';
 import { DiceService } from '../../../shared/services/dice/dice.service';
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { CmbtZoneBlock, CmbtZonePath, CmbtZoneBuilding, CmbtZoneBuildingType } from '../../../shared/models/cmbtzone/cmbt-zone-block';
-import { Coord } from '../../../app-netrun/models';
+import { Coord } from './../../app-cp2020-netrun-navigator/models';
 import { CmbtZoneEvent } from '../../../shared/models/cmbtzone/cmbt-zone-event';
 
 @Component({

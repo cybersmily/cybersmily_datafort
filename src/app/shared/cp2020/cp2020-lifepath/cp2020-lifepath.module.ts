@@ -1,4 +1,4 @@
-import { CrCzSourceSelectorComponent } from './../../../app-cp-combat-zone/cr-cz-source-selector/cr-cz-source-selector.component';
+import { CrCzSourceSelectorComponent } from './../../../features/app-cp-cz-army-builder/cr-cz-source-selector/cr-cz-source-selector.component';
 import { LifepathFamilyComponent } from './lifepath-family/lifepath-family.component';
 import { LifepathEventsComponent } from './lifepath-events/lifepath-events.component';
 import { LifepathEthnicityComponent } from './lifepath-ethnicity/lifepath-ethnicity.component';
