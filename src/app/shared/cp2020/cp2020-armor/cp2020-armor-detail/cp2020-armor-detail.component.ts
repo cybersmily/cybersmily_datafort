@@ -318,7 +318,7 @@ export class Cp2020ArmorDetailComponent implements OnInit, AfterViewInit {
     }
   }
 
-  private setSelectedSP(value: ArmorSpChartEntry): void {
+  setSelectedSP(value: ArmorSpChartEntry): void {
     const armor = this.currArmor();
     if (!armor?.isSPOverride) {
       armor.baseSP = value?.sp ?? armor.baseSP;
