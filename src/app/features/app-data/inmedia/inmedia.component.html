@@ -4,6 +4,7 @@
   <div>
       <div class="card-block m-1">
         <h4 class="card-title">BOOKS</h4>
+        @if(books$ | async; as books) {
         <div class="card-text csd-rounded csd-box" style="column-count: 2">
           @for (n of books; track n) {
             <div>
@@ -11,9 +12,13 @@
             </div>
           }
         </div>
+      } @else {
+        <div>Data loading...</div>
+      }
       </div>
       <div class="card-block m-1">
         <h4 class="card-title">MOVIES</h4>
+        @if(movies$ | async; as movies) {
         <div class="card-text csd-rounded csd-box" style="column-count: 2">
           @for (n of movies; track n) {
             <div>
@@ -21,9 +26,13 @@
             </div>
           }
         </div>
+      } @else {
+        <div>Data loading...</div>
+      }
       </div>
       <div class="card-block m-1">
         <h4 class="card-title">Anime/Manga</h4>
+        @if(anime$ | async; as anime) {
         <div class="card-text csd-rounded csd-box" style="column-count: 2">
           @for (n of anime; track n) {
             <div>
@@ -31,9 +40,13 @@
             </div>
           }
         </div>
+      } @else {
+        <div>Data loading...</div>
+      }
       </div>
       <div class="card-block m-1">
         <h4 class="card-title">TV/Web Series</h4>
+        @if(series$ | async; as series) {
         <div class="card-text csd-rounded csd-box" style="column-count: 2">
           @for (n of series; track n) {
             <div>
@@ -41,6 +54,9 @@
             </div>
           }
         </div>
+      } @else {
+        <div>Data loading...</div>
+      }
       </div>
   </div>
   <div>
