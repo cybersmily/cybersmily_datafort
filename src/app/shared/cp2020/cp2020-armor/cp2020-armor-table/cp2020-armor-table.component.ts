@@ -15,11 +15,11 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import {
   Component,
-  EventEmitter,
-  Input,
+  inject,
+  input,
   OnChanges,
   OnInit,
-  Output,
+  output,
   SimpleChanges,
   TemplateRef,
 } from '@angular/core';
@@ -38,6 +38,15 @@ export class Cp2020ArmorTableComponent implements OnInit, OnChanges {
   faPen = faPen;
   faDice = faDice;
 
+  private modalService = inject(BsModalService);
+  private damageCalculatorService = inject(Cp2020DamageCalculatorService);
+
+  armor = input<Cp2020ArmorBlock>(new Cp2020ArmorBlock() );
+  showRandom = input<boolean>(false);
+  
+  changeArmor = output<Cp2020ArmorBlock>();
+  damageCharacter = output<number>();
+
   locations: Array<string> = ['head', 'torso', 'rarm', 'larm', 'rleg', 'lleg'];
 
   modalRef: BsModalRef;
@@ -46,17 +55,6 @@ export class Cp2020ArmorTableComponent implements OnInit, OnChanges {
     class: 'modal-right modal-lg',
   };
 
-  @Input()
-  armor = new Cp2020ArmorBlock();
-
-  @Input()
-  showRandom = false;
-
-  @Output()
-  changeArmor = new EventEmitter<Cp2020ArmorBlock>();
-
-  @Output()
-  damageCharacter = new EventEmitter<number>();
 
   newLayer = new Cp2020ArmorPiece();
   selectedLocation = '';
@@ -88,17 +86,15 @@ export class Cp2020ArmorTableComponent implements OnInit, OnChanges {
   }
 
   get coverSP(): number {
-    return this?.armor?.coverSP ?? 0;
+    return this?.armor()?.coverSP ?? 0;
   }
 
   set coverSP(value: number) {
-    this.armor.coverSP = value;
+    this.armor().coverSP = value;
     this.onChangeArmor();
   }
 
   constructor(
-    private modalService: BsModalService,
-    private damageCalculatorService: Cp2020DamageCalculatorService
   ) {}
 
   ngOnInit() {
@@ -109,19 +105,19 @@ export class Cp2020ArmorTableComponent implements OnInit, OnChanges {
 
   calculateCover(location: string): number {
     if (!location) {
-      return this.armor.coverSP;
+      return this.armor().coverSP;
     }
-    if (this.armor.coverSP < 1) {
-      return this.armor.getTotalSP(location);
+    if (this.armor().coverSP < 1) {
+      return this.armor().getTotalSP(location);
     }
     return ProportionalSpTable.calculateNewSP(
-      this.armor.getTotalSP(location),
-      this.armor.coverSP
+      this.armor().getTotalSP(location),
+      this.armor().coverSP
     );
   }
 
   onChangeArmor() {
-    this.changeArmor.emit(this.armor);
+    this.changeArmor.emit(this.armor());
   }
 
 
@@ -134,29 +130,29 @@ export class Cp2020ArmorTableComponent implements OnInit, OnChanges {
   }
 
   applyDamage() {
-    const isHard = this.armor.hasHardLayer(this.selectedLocation);
+    const isHard = this.armor().hasHardLayer(this.selectedLocation);
     let sp = 0;
     switch (this.selectedLocation) {
       case 'head':
-        sp = this.armor.headSP;
+        sp = this.armor().headSP;
         break;
       case 'rarm':
-        sp = this.armor.rArmSP;
+        sp = this.armor().rArmSP;
         break;
       case 'larm':
-        sp = this.armor.lArmSP;
+        sp = this.armor().lArmSP;
         break;
       case 'rleg':
-        sp = this.armor.rLegSP;
+        sp = this.armor().rLegSP;
         break;
       case 'lleg':
-        sp = this.armor.lLegSP;
+        sp = this.armor().lLegSP;
         break;
       default:
-        sp = this.armor.torsoSP;
+        sp = this.armor().torsoSP;
     }
     if (this.useCover) {
-      sp = ProportionalSpTable.calculateNewSP(sp, this.armor.coverSP);
+      sp = ProportionalSpTable.calculateNewSP(sp, this.armor().coverSP);
     }
     const dmg = this.damageCalculatorService.getWounds(
       this.damage,
@@ -166,33 +162,33 @@ export class Cp2020ArmorTableComponent implements OnInit, OnChanges {
       isHard
     );
     if (dmg > 0) {
-      this.armor.damageSP(this.selectedLocation, this.spDamage);
+      this.armor().damageSP(this.selectedLocation, this.spDamage);
       if (this.useCover) {
-        this.armor.coverSP -= this.spDamage;
+        this.armor().coverSP -= this.spDamage;
       }
     }
     if (
-      this.armor.sdp[this.selectedLocation]?.damaged > 0 ||
-      this.armor.sdp[this.selectedLocation]?.destroyed > 0
+      this.armor().sdp[this.selectedLocation]?.damaged > 0 ||
+      this.armor().sdp[this.selectedLocation]?.destroyed > 0
     ) {
-      this.armor.sdp[this.selectedLocation].curr += dmg;
-      this.armor.sdp[this.selectedLocation].curr =
-        this.armor.sdp[this.selectedLocation].curr < 0
+      this.armor().sdp[this.selectedLocation].curr += dmg;
+      this.armor().sdp[this.selectedLocation].curr =
+        this.armor().sdp[this.selectedLocation].curr < 0
           ? 0
-          : this.armor.sdp[this.selectedLocation].curr;
+          : this.armor().sdp[this.selectedLocation].curr;
     } else {
       this.damageCharacter.emit(dmg);
     }
   }
 
   damageSP() {
-    this.armor.damageSP(this.selectedLocation, this.spDamage);
-    this.armor.coverSP -= this.spDamage;
+    this.armor().damageSP(this.selectedLocation, this.spDamage);
+    this.armor().coverSP -= this.spDamage;
     this.onChangeArmor();
   }
 
   resetSDP(location: string) {
-    this.armor.sdp[location] = { curr: 0, damaged: 0, destroyed: 0 };
+    this.armor().sdp[location] = { curr: 0, damaged: 0, destroyed: 0 };
     this.onChangeArmor();
   }
 }

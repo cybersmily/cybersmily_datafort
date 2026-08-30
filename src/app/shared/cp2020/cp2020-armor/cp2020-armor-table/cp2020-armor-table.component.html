@@ -20,7 +20,7 @@
         [outsideClick]="true"
         (click)="selectedLocation = 'head';useCover = false;"
         >
-        {{ armor.headSP }}
+        {{ armor().headSP }}
       </td>
       <td
         class="chargen-armor-cell csd-btn"
@@ -28,7 +28,7 @@
         [outsideClick]="true"
         (click)="selectedLocation = 'torso';useCover = false;"
         >
-        {{ armor.torsoSP }}
+        {{ armor().torsoSP }}
       </td>
       <td
         class="chargen-armor-cell csd-btn"
@@ -36,7 +36,7 @@
         [outsideClick]="true"
         (click)="selectedLocation = 'rarm';useCover = false;"
         >
-        {{ armor.rArmSP }}
+        {{ armor().rArmSP }}
       </td>
       <td
         class="chargen-armor-cell csd-btn"
@@ -44,7 +44,7 @@
         [outsideClick]="true"
         (click)="selectedLocation = 'larm';useCover = false;"
         >
-        {{ armor.lArmSP }}
+        {{ armor().lArmSP }}
       </td>
       <td
         class="chargen-armor-cell csd-btn"
@@ -52,7 +52,7 @@
         [outsideClick]="true"
         (click)="selectedLocation = 'rleg';useCover = false;"
         >
-        {{ armor.rLegSP }}
+        {{ armor().rLegSP }}
       </td>
       <td
         class="chargen-armor-cell csd-btn"
@@ -60,9 +60,9 @@
         [outsideClick]="true"
         (click)="selectedLocation = 'lleg';useCover = false;"
         >
-        {{ armor.lLegSP }}
+        {{ armor().lLegSP }}
       </td>
-      <td class="chargen-armor-cell">+{{ armor.ev }}</td>
+      <td class="chargen-armor-cell">+{{ armor().ev }}</td>
     </tr>
 
     <tr>
@@ -116,7 +116,7 @@
         >
         {{ calculateCover('lleg') }}
       </td>
-      <td class="chargen-armor-cell">+{{ armor.ev }}</td>
+      <td class="chargen-armor-cell">+{{ armor().ev }}</td>
     </tr>
     <tr>
       <td class="chargen-label chargen-armor-label">
@@ -132,122 +132,122 @@
       </td>
       <td class="chargen-armor-space"></td>
       <td class="chargen-armor-cell">
-        @if (armor.sdp.head.destroyed > 0) {
+        @if (armor().sdp.head.destroyed > 0) {
           <input
-            [(ngModel)]="armor.sdp.head.curr"
+            [(ngModel)]="armor().sdp.head.curr"
             type="number"
             min="0"
             (change)="onChangeArmor()"
-            [max]="armor.sdp.head.destroyed"
+            [max]="armor().sdp.head.destroyed"
           class="w-100 csd-btn no-spinners {{
-            getSDPStyle(armor.sdp.head)
+            getSDPStyle(armor().sdp.head)
           }}"
-            title="Max {{ armor.sdp.head.destroyed }}"
+            title="Max {{ armor().sdp.head.destroyed }}"
             />
         }
-        @if (armor.sdp.head.curr >= armor.sdp.head.damaged) {
+        @if (armor().sdp.head.curr >= armor().sdp.head.damaged) {
           <div>
-            {{ getSDPStatus(armor.sdp.head) }}
+            {{ getSDPStatus(armor().sdp.head) }}
           </div>
         }
       </td>
       <td class="chargen-armor-cell">
-        @if (armor.sdp.torso.destroyed > 0) {
+        @if (armor().sdp.torso.destroyed > 0) {
           <input
-            [(ngModel)]="armor.sdp.torso.curr"
+            [(ngModel)]="armor().sdp.torso.curr"
             (change)="onChangeArmor()"
             type="number"
             min="0"
-            [max]="armor.sdp.torso.destroyed"
+            [max]="armor().sdp.torso.destroyed"
           class="w-100 csd-btn no-spinners {{
-            getSDPStyle(armor.sdp.torso)
+            getSDPStyle(armor().sdp.torso)
           }}"
-            title="Max {{ armor.sdp.torso.destroyed }}"
+            title="Max {{ armor().sdp.torso.destroyed }}"
             />
         }
-        @if (armor.sdp.torso.curr >= armor.sdp.torso.damaged) {
+        @if (armor().sdp.torso.curr >= armor().sdp.torso.damaged) {
           <div>
-            {{ getSDPStatus(armor.sdp.torso) }}
+            {{ getSDPStatus(armor().sdp.torso) }}
           </div>
         }
       </td>
       <td class="chargen-armor-cell">
-        @if (armor.sdp.rarm.destroyed > 0) {
+        @if (armor().sdp.rarm.destroyed > 0) {
           <input
-            [(ngModel)]="armor.sdp.rarm.curr"
+            [(ngModel)]="armor().sdp.rarm.curr"
             (change)="onChangeArmor()"
             type="number"
             min="0"
-            [max]="armor.sdp.rarm.destroyed"
+            [max]="armor().sdp.rarm.destroyed"
           class="w-100 csd-btn no-spinners {{
-            getSDPStyle(armor.sdp.rarm)
+            getSDPStyle(armor().sdp.rarm)
           }}"
-            title="Max {{ armor.sdp.rarm.destroyed }}"
+            title="Max {{ armor().sdp.rarm.destroyed }}"
             />
         }
-        @if (armor.sdp.rarm.curr >= armor.sdp.rarm.damaged) {
+        @if (armor().sdp.rarm.curr >= armor().sdp.rarm.damaged) {
           <div>
-            {{ getSDPStatus(armor.sdp.rarm) }}
+            {{ getSDPStatus(armor().sdp.rarm) }}
           </div>
         }
       </td>
       <td class="chargen-armor-cell">
-        @if (armor.sdp.larm.destroyed > 0) {
+        @if (armor().sdp.larm.destroyed > 0) {
           <input
-            [(ngModel)]="armor.sdp.larm.curr"
+            [(ngModel)]="armor().sdp.larm.curr"
             (change)="onChangeArmor()"
             type="number"
             min="0"
-            [max]="armor.sdp.larm.destroyed"
+            [max]="armor().sdp.larm.destroyed"
           class="w-100 csd-btn no-spinners {{
-            getSDPStyle(armor.sdp.larm)
+            getSDPStyle(armor().sdp.larm)
           }}"
-            title="Max {{ armor.sdp.larm.destroyed }}"
+            title="Max {{ armor().sdp.larm.destroyed }}"
             />
         }
-        @if (armor.sdp.larm.curr >= armor.sdp.larm.damaged) {
+        @if (armor().sdp.larm.curr >= armor().sdp.larm.damaged) {
           <div>
-            {{ getSDPStatus(armor.sdp.larm) }}
+            {{ getSDPStatus(armor().sdp.larm) }}
           </div>
         }
       </td>
       <td class="chargen-armor-cell">
-        @if (armor.sdp.rleg.destroyed > 0) {
+        @if (armor().sdp.rleg.destroyed > 0) {
           <input
-            [(ngModel)]="armor.sdp.rleg.curr"
+            [(ngModel)]="armor().sdp.rleg.curr"
             (change)="onChangeArmor()"
             type="number"
             min="0"
-            [max]="armor.sdp.rleg.destroyed"
+            [max]="armor().sdp.rleg.destroyed"
           class="w-100 csd-btn no-spinners {{
-            getSDPStyle(armor.sdp.rleg)
+            getSDPStyle(armor().sdp.rleg)
           }}"
-            title="Max {{ armor.sdp.rleg.destroyed }}"
+            title="Max {{ armor().sdp.rleg.destroyed }}"
             />
         }
-        @if (armor.sdp.rleg.curr >= armor.sdp.rleg.damaged) {
+        @if (armor().sdp.rleg.curr >= armor().sdp.rleg.damaged) {
           <div>
-            {{ getSDPStatus(armor.sdp.rleg) }}
+            {{ getSDPStatus(armor().sdp.rleg) }}
           </div>
         }
       </td>
       <td class="chargen-armor-cell">
-        @if (armor.sdp.lleg.destroyed > 0) {
+        @if (armor().sdp.lleg.destroyed > 0) {
           <input
-            [(ngModel)]="armor.sdp.lleg.curr"
+            [(ngModel)]="armor().sdp.lleg.curr"
             (change)="onChangeArmor()"
             type="number"
             min="0"
-            [max]="armor.sdp.lleg.destroyed"
+            [max]="armor().sdp.lleg.destroyed"
           class="w-100 csd-btn no-spinners {{
-            getSDPStyle(armor.sdp.lleg)
+            getSDPStyle(armor().sdp.lleg)
           }}"
-            title="Max {{ armor.sdp.lleg.destroyed }}"
+            title="Max {{ armor().sdp.lleg.destroyed }}"
             />
         }
-        @if (armor.sdp.lleg.curr >= armor.sdp.lleg.damaged) {
+        @if (armor().sdp.lleg.curr >= armor().sdp.lleg.damaged) {
           <div>
-            {{ getSDPStatus(armor.sdp.lleg) }}
+            {{ getSDPStatus(armor() .sdp.lleg) }}
           </div>
         }
       </td>
@@ -328,7 +328,7 @@
     <div class="row">
       <div class="col-2 col-offset-1 text-end">
         Head
-        @if (armor.sdp.head.destroyed > 0) {
+        @if (armor().sdp.head.destroyed > 0) {
           <fa-icon
             [icon]="faTrash"
             class="csd-btn csd-icon-btn"
@@ -341,9 +341,9 @@
         <input
           type="number"
           min="0"
-          [max]="armor.sdp.head.destroyed"
+          [max]="armor().sdp.head.destroyed"
           class="csd-number text-center csd-btn no-spinners"
-          [(ngModel)]="armor.sdp.head.curr"
+          [(ngModel)]="armor().sdp.head.curr"
           (change)="onChangeArmor()"
           [popover]="currentPopover"
           triggers="focus"
@@ -354,7 +354,7 @@
             type="number"
             min="0"
             class="csd-number text-center no-spinners"
-            [(ngModel)]="armor.sdp.head.damaged"
+            [(ngModel)]="armor().sdp.head.damaged"
             (change)="onChangeArmor()"
             [popover]="impairedPopover"
             triggers="focus"
@@ -363,9 +363,9 @@
           <div class="col-2 text-center">
             <input
               type="number"
-              [min]="armor.sdp.head.damaged"
+              [min]="armor().sdp.head.damaged"
               class="csd-number text-center no-spinners"
-              [(ngModel)]="armor.sdp.head.destroyed"
+              [(ngModel)]="armor().sdp.head.destroyed"
               (change)="onChangeArmor()"
               [popover]="destroyedPopover"
               triggers="focus"
@@ -375,7 +375,7 @@
           <div class="row">
             <div class="col-2 col-offset-1 text-end">
               Torso
-              @if (armor.sdp.torso.destroyed > 0) {
+              @if (armor().sdp.torso.destroyed > 0) {
                 <fa-icon
                   [icon]="faTrash"
                   class="csd-btn csd-icon-btn"
@@ -388,9 +388,9 @@
               <input
                 type="number"
                 min="0"
-                [max]="armor.sdp.torso.destroyed"
+                [max]="armor().sdp.torso.destroyed"
                 class="csd-number text-center csd-btn no-spinners"
-                [(ngModel)]="armor.sdp.torso.curr"
+                [(ngModel)]="armor().sdp.torso.curr"
                 (change)="onChangeArmor()"
                 [popover]="currentPopover"
                 triggers="focus"
@@ -401,7 +401,7 @@
                   type="number"
                   min="0"
                   class="csd-number text-center no-spinners"
-                  [(ngModel)]="armor.sdp.torso.damaged"
+                  [(ngModel)]="armor().sdp.torso.damaged"
                   (change)="onChangeArmor()"
                   [popover]="impairedPopover"
                   triggers="focus"
@@ -410,9 +410,9 @@
                 <div class="col-2 text-center">
                   <input
                     type="number"
-                    [min]="armor.sdp.torso.damaged"
+                    [min]="armor().sdp.torso.damaged"
                     class="csd-number text-center no-spinners"
-                    [(ngModel)]="armor.sdp.torso.destroyed"
+                    [(ngModel)]="armor().sdp.torso.destroyed"
                     (change)="onChangeArmor()"
                     [popover]="destroyedPopover"
                     triggers="focus"
@@ -422,7 +422,7 @@
                 <div class="row">
                   <div class="col-2 col-offset-1 text-end">
                     R Arm
-                    @if (armor.sdp.rarm.destroyed > 0) {
+                    @if (armor().sdp.rarm.destroyed > 0) {
                       <fa-icon
                         [icon]="faTrash"
                         class="csd-btn csd-icon-btn"
@@ -435,9 +435,9 @@
                     <input
                       type="number"
                       min="0"
-                      [max]="armor.sdp.rarm.destroyed"
+                      [max]="armor().sdp.rarm.destroyed"
                       class="csd-number text-center csd-btn no-spinners"
-                      [(ngModel)]="armor.sdp.rarm.curr"
+                      [(ngModel)]="armor().sdp.rarm.curr"
                       (change)="onChangeArmor()"
                       [popover]="currentPopover"
                       triggers="focus"
@@ -448,7 +448,7 @@
                         type="number"
                         min="0"
                         class="csd-number text-center no-spinners"
-                        [(ngModel)]="armor.sdp.rarm.damaged"
+                        [(ngModel)]="armor().sdp.rarm.damaged"
                         (change)="onChangeArmor()"
                         [popover]="impairedPopover"
                         triggers="focus"
@@ -457,9 +457,9 @@
                       <div class="col-2 text-center">
                         <input
                           type="number"
-                          [min]="armor.sdp.rarm.damaged"
+                          [min]="armor().sdp.rarm.damaged"
                           class="csd-number text-center no-spinners"
-                          [(ngModel)]="armor.sdp.rarm.destroyed"
+                          [(ngModel)]="armor().sdp.rarm.destroyed"
                           (change)="onChangeArmor()"
                           [popover]="destroyedPopover"
                           triggers="focus"
@@ -469,7 +469,7 @@
                       <div class="row">
                         <div class="col-2 col-offset-1 text-end">
                           L Arm
-                          @if (armor.sdp.larm.destroyed > 0) {
+                          @if (armor().sdp.larm.destroyed > 0) {
                             <fa-icon
                               [icon]="faTrash"
                               class="csd-btn csd-icon-btn"
@@ -482,9 +482,9 @@
                           <input
                             type="number"
                             min="0"
-                            [max]="armor.sdp.larm.destroyed"
+                            [max]="armor().sdp.larm.destroyed"
                             class="csd-number text-center csd-btn no-spinners"
-                            [(ngModel)]="armor.sdp.larm.curr"
+                            [(ngModel)]="armor().sdp.larm.curr"
                             (change)="onChangeArmor()"
                             [popover]="currentPopover"
                             triggers="focus"
@@ -495,7 +495,7 @@
                               type="number"
                               min="0"
                               class="csd-number text-center no-spinners"
-                              [(ngModel)]="armor.sdp.larm.damaged"
+                              [(ngModel)]="armor().sdp.larm.damaged"
                               (change)="onChangeArmor()"
                               [popover]="impairedPopover"
                               triggers="focus"
@@ -504,9 +504,9 @@
                             <div class="col-2 text-center">
                               <input
                                 type="number"
-                                [min]="armor.sdp.larm.damaged"
+                                [min]="armor().sdp.larm.damaged"
                                 class="csd-number text-center no-spinners"
-                                [(ngModel)]="armor.sdp.larm.destroyed"
+                                [(ngModel)]="armor().sdp.larm.destroyed"
                                 (change)="onChangeArmor()"
                                 [popover]="destroyedPopover"
                                 triggers="focus"
@@ -516,7 +516,7 @@
                             <div class="row">
                               <div class="col-2 col-offset-1 text-end">
                                 R Leg
-                                @if (armor.sdp.rleg.destroyed > 0) {
+                                @if (armor().sdp.rleg.destroyed > 0) {
                                   <fa-icon
                                     [icon]="faTrash"
                                     class="csd-btn csd-icon-btn"
@@ -529,9 +529,9 @@
                                 <input
                                   type="number"
                                   min="0"
-                                  [max]="armor.sdp.rleg.destroyed"
+                                  [max]="armor().sdp.rleg.destroyed"
                                   class="csd-number text-center csd-btn no-spinners"
-                                  [(ngModel)]="armor.sdp.rleg.curr"
+                                  [(ngModel)]="armor().sdp.rleg.curr"
                                   (change)="onChangeArmor()"
                                   [popover]="currentPopover"
                                   triggers="focus"
@@ -542,7 +542,7 @@
                                     type="number"
                                     min="0"
                                     class="csd-number text-center no-spinners"
-                                    [(ngModel)]="armor.sdp.rleg.damaged"
+                                    [(ngModel)]="armor().sdp.rleg.damaged"
                                     (change)="onChangeArmor()"
                                     [popover]="impairedPopover"
                                     triggers="focus"
@@ -551,9 +551,9 @@
                                   <div class="col-2 text-center">
                                     <input
                                       type="number"
-                                      [min]="armor.sdp.rleg.damaged"
+                                      [min]="armor().sdp.rleg.damaged"
                                       class="csd-number text-center no-spinners"
-                                      [(ngModel)]="armor.sdp.rleg.destroyed"
+                                      [(ngModel)]="armor().sdp.rleg.destroyed"
                                       (change)="onChangeArmor()"
                                       [popover]="destroyedPopover"
                                       triggers="focus"
@@ -563,7 +563,7 @@
                                   <div class="row">
                                     <div class="col-2 col-offset-1 text-end">
                                       L Leg
-                                      @if (armor.sdp.lleg.destroyed > 0) {
+                                      @if (armor().sdp.lleg.destroyed > 0) {
                                         <fa-icon
                                           [icon]="faTrash"
                                           class="csd-btn csd-icon-btn"
@@ -576,9 +576,9 @@
                                       <input
                                         type="number"
                                         min="0"
-                                        [max]="armor.sdp.lleg.destroyed"
+                                        [max]="armor().sdp.lleg.destroyed"
                                         class="csd-number text-center csd-btn no-spinners"
-                                        [(ngModel)]="armor.sdp.lleg.curr"
+                                        [(ngModel)]="armor().sdp.lleg.curr"
                                         (change)="onChangeArmor()"
                                         [popover]="currentPopover"
                                         triggers="focus"
@@ -589,7 +589,7 @@
                                           type="number"
                                           min="0"
                                           class="csd-number text-center no-spinners"
-                                          [(ngModel)]="armor.sdp.lleg.damaged"
+                                          [(ngModel)]="armor().sdp.lleg.damaged"
                                           (change)="onChangeArmor()"
                                           [popover]="impairedPopover"
                                           triggers="focus"
@@ -598,9 +598,9 @@
                                         <div class="col-2 text-center">
                                           <input
                                             type="number"
-                                            [min]="armor.sdp.lleg.damaged"
+                                            [min]="armor().sdp.lleg.damaged"
                                             class="csd-number text-center no-spinners"
-                                            [(ngModel)]="armor.sdp.lleg.destroyed"
+                                            [(ngModel)]="armor().sdp.lleg.destroyed"
                                             (change)="onChangeArmor()"
                                             [popover]="destroyedPopover"
                                             triggers="focus"

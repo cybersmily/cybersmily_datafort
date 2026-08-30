@@ -1,10 +1,15 @@
+@let currList = currList$ | async;
+@let armorAttributes = armorAttributes$ | async;
+@let settings = settings$ | async;
+
+@if(currList && armorAttributes && settings) {
 
 <div class="row">
   <div class="col">
     <h4 class="d-inline-block">Clothing List</h4>
     <fa-icon [icon]="faFilePdf"
       title="Save list as a PDF..."
-    class="csd-btn csd-icon-btn csd-icon-lg ms-2 float-end" (click)="savePdf()"></fa-icon>
+    class="csd-btn csd-icon-btn csd-icon-lg ms-2 float-end" (click)="savePdf(currList)"></fa-icon>
     <fa-icon [icon]="faRedo" class="csd-btn csd-icon-btn csd-icon-lg ms-2 float-end"
       title="Reset the list"
     (click)="clearArmorList()"></fa-icon>
@@ -17,7 +22,7 @@
   <div class="col cloth text-truncate">Clothing</div>
   <div class="col-2 cloth-cost text-end">Cost</div>
 </div>
-@for (armor of currList; track armor; let i = $index) {
+@for (armor of currList; track $index; let i = $index) {
   <div class="row">
     <div class="col cloth-item text-truncate">{{armor.name}}</div>
     <div class="col-3 text-end">
@@ -53,8 +58,10 @@
 <hr>
   <div class="row">
     <div class="col cloth-total">TOTAL:</div>
-    <div class="col text-end pe-5">{{totalCost | number}}eb</div>
+    <div class="col text-end pe-5">{{getTotalCost(currList) | number}}eb</div>
   </div>
+
+
   <ng-template #numberOfArmorToRoll>
     <div class="modal-body">
       <button type="button" class="btn-close close float-end" aria-label="Close" (click)="modalRef?.hide()">
@@ -67,9 +74,10 @@
         <input type="number" min="1" class="csd-number" [(ngModel)]="numberOfPieces">
         <fa-icon [icon]="faDice" title="Roll Random Armor"
           class="csd-btn csd-icon-btn csd-icon-xl ms-2"
-          (click)="generate()"
+          (click)="generate(settings, armorAttributes)"
         ></fa-icon>
       </div>
     </div>
   </ng-template>
 
+}

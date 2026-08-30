@@ -4,8 +4,8 @@
       <h4
         #armorTitleElem
         class="d-inline-block csd-btn me-3"
-        (click)="isCollapsed = !isCollapsed"
-        (key.enter)="isCollapsed = !isCollapsed"
+        (click)="isCollapsed.apply(!isCollapsed())"
+        (key.enter)="isCollapsed.apply(!isCollapsed())"
         tabindex="0"
         >
         ARMOR/CLOTHING
@@ -14,7 +14,7 @@
           class="csd-icon-btn csd-icon-xl ms-2"
         ></fa-icon>
       </h4>
-      @if (!isCollapsed) {
+      @if (!isCollapsed()) {
         <button
           title="Randomly generate items..."
           class="csd-btn csd-icon-btn csd-icon-lg ms-1"
@@ -24,7 +24,7 @@
           <fa-icon [icon]="faDice"></fa-icon>
         </button>
       }
-      @if (!isCollapsed) {
+      @if (!isCollapsed()) {
         <button
           class="csd-btn csd-icon-btn csd-icon-lg ms-1"
           tabindex="-1"
@@ -36,7 +36,7 @@
       }
     </div>
   </div>
-  <div class="row border border-dark g-0" [collapse]="isCollapsed">
+  <div class="row border border-dark g-0" [collapse]="isCollapsed()">
     <div class="col pe-4 ms-1 mt-1">
       <div class="row g-0">
         <div class="col">
@@ -48,7 +48,7 @@
         <div class="col">
           <ng-container
             [ngTemplateOutlet]="armorList"
-            [ngTemplateOutletContext]="{ armorList: armorBlock.activePieces }"
+            [ngTemplateOutletContext]="{ armorList: armorBlock().activePieces }"
             >
           </ng-container>
         </div>
@@ -169,7 +169,7 @@
         <div class="col-1 text-center border border-dark">SP</div>
         <div class="col-2 text-center border border-dark">Cost</div>
       </div>
-      @if (armorBlock.armorPieces.length < 1) {
+      @if (armorBlock().armorPieces.length < 1) {
         <div class="row small g-0">
           <div class="col text-truncate border border-dark">&nbsp;</div>
           <div class="col-1 text-center border border-dark"></div>
@@ -201,7 +201,7 @@
           Cost
         </div>
       </div>
-      @if (armorBlock.armorPieces.length < 1) {
+      @if (armorBlock().armorPieces.length < 1) {
         <div class="row small g-0">
           <div
             class="col text-truncate border border-dark d-none d-md-inline-block"
@@ -253,7 +253,7 @@
         [checked]="armor.isActive"
         title="Activate/wear this piece of clothing"
         (change)="activePiece($event, index)"
-        [disabled]="!armorBlock.ableToActivate(armor) && !armor.isActive"
+        [disabled]="!armorBlock().ableToActivate(armor) && !armor.isActive"
         tabindex="0"
         />
         <button

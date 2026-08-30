@@ -21,7 +21,6 @@ import { Cp2020ClothingListComponent } from './cp2020-clothing-list/cp2020-cloth
 import { Cp2020ArmorDetailComponent } from './cp2020-armor-detail/cp2020-armor-detail.component';
 import { ArmorSettingsComponent } from './armor-settings/armor-settings.component';
 import { Cp2020OpponentArmorListComponent } from './cp2020-opponent-armor-list/cp2020-opponent-armor-list.component';
-import { Cp2020ArmorSuiteGeneratorComponent } from './cp2020-armor-suite-generator/cp2020-armor-suite-generator.component';
 import { CombatTrackerService } from './../../../app-cmbt-track/services/combat-tracker.service';
 
 @NgModule({
@@ -33,7 +32,6 @@ import { CombatTrackerService } from './../../../app-cmbt-track/services/combat-
     ArmorSettingsComponent,
     Cp2020SourceArmorListComponent,
     Cp2020OpponentArmorListComponent,
-    Cp2020ArmorSuiteGeneratorComponent,
   ],
   imports: [CommonModule, CommonUiModule, PipesModule, DataListModule],
   providers: [

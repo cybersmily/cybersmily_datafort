@@ -19,20 +19,20 @@ import {
 import { Cp2020ArmorBlock } from '../models/cp2020-armor-block';
 import {
   Component,
-  Input,
+  input,
   OnInit,
-  Output,
+  output,
   TemplateRef,
-  EventEmitter,
+  inject,
   OnChanges,
 } from '@angular/core';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 
 @Component({
-    selector: 'cs-cp2020-opponent-armor-list',
-    templateUrl: './cp2020-opponent-armor-list.component.html',
-    styleUrls: ['./cp2020-opponent-armor-list.component.css'],
-    standalone: false
+  selector: 'cs-cp2020-opponent-armor-list',
+  templateUrl: './cp2020-opponent-armor-list.component.html',
+  styleUrls: ['./cp2020-opponent-armor-list.component.css'],
+  standalone: false
 })
 export class Cp2020OpponentArmorListComponent implements OnInit, OnChanges {
   faWrench = faWrench;
@@ -45,20 +45,22 @@ export class Cp2020OpponentArmorListComponent implements OnInit, OnChanges {
   faChevronDown = faChevronDown;
   faChevronRight = faChevronRight;
 
+  private modalService = inject(BsModalService);
+  private armorGeneratorService = inject(ArmorGeneratorService);
+  private dice = inject(DiceService);
+  private randomSettings = inject(ArmorRandomGenSettingsService);
+  private armorDataAttributesService = inject(ArmorDataAttributesService)
+
+  armorBlock = input<Cp2020ArmorBlock>();
+  isCollapsed = input<boolean>(true);
+  updateArmor = output<Cp2020ArmorBlock>();
+
   modalRef: BsModalRef;
   config: {} = {
     keyboard: true,
     class: 'modal-dialog-centered modal-lg',
   };
 
-  @Input()
-  armorBlock = new Cp2020ArmorBlock();
-
-  @Input()
-  isCollapsed = true;
-
-  @Output()
-  updateArmor = new EventEmitter<Cp2020ArmorBlock>();
 
   currArmorBlock = new Cp2020ArmorBlock();
   selectedArmor = new Cp2020ArmorPiece();
@@ -67,15 +69,10 @@ export class Cp2020OpponentArmorListComponent implements OnInit, OnChanges {
   settings = new CP2020ArmorRandomSettings();
 
   constructor(
-    private modalService: BsModalService,
-    private armorGeneratorService: ArmorGeneratorService,
-    private dice: DiceService,
-    private randomSettings: ArmorRandomGenSettingsService,
-    private armorDataAttributesService: ArmorDataAttributesService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
-    this.currArmorBlock = new Cp2020ArmorBlock(this.armorBlock);
+    this.currArmorBlock = new Cp2020ArmorBlock(this.armorBlock());
     this.armorDataAttributesService.getData().subscribe((data) => {
       this.armorAttributes = new Cp2020ArmorAttributeLists(data);
     });
@@ -91,6 +88,7 @@ export class Cp2020OpponentArmorListComponent implements OnInit, OnChanges {
   update() {
     this.updateArmor.emit(this.currArmorBlock);
   }
+
 
   repairArmor(armor: Cp2020ArmorPiece) {
     armor.locations = this.currArmorBlock.repairArmorAllLocations(

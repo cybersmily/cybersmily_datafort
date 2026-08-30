@@ -1,12 +1,11 @@
-import { ArmorListService } from './../../shared/cp2020/cp2020-armor/services/armor-list/armor-list.service';
-import { StorageKeys } from './../../shared/enums/storage-keys';
-import { LocalStorageManagerService } from './../../shared/services/local-storage-manager/local-storage-manager.service';
+import { ArmorListService } from '../../../shared/cp2020/cp2020-armor/services/armor-list/armor-list.service';
+import { StorageKeys } from '../../../shared/enums/storage-keys';
+import { LocalStorageManagerService } from '../../../shared/services/local-storage-manager/local-storage-manager.service';
 import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
-import { CP2020ArmorRandomSettings } from './../../shared/cp2020/cp2020-armor/models/armor-random-settings';
-import { SeoService } from './../../shared/services/seo/seo.service';
-import { SaveFileService } from './../../shared/services/file-services';
-import { Cp2020ArmorPiece } from '../../shared/cp2020/cp2020-armor/models';
-import { Component, OnInit, TemplateRef } from '@angular/core';
+import { CP2020ArmorRandomSettings } from '../../../shared/cp2020/cp2020-armor/models/armor-random-settings';
+import { SeoService } from '../../../shared/services/seo/seo.service';
+import { Cp2020ArmorPiece } from '../../../shared/cp2020/cp2020-armor/models';
+import { Component, OnInit, TemplateRef, inject } from '@angular/core';
 import { faFile, faSave, faFilePdf, faPlus, faRedo, faCog } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
@@ -23,6 +22,11 @@ export class FashionGeneratorComponent implements OnInit {
   faRedo = faRedo;
   faCog = faCog;
 
+  private modalService = inject(BsModalService);
+  private localStorageService = inject(LocalStorageManagerService);
+  private seo = inject(SeoService);
+  private armorListService = inject(ArmorListService);
+
   modalRef: BsModalRef;
   config = {
     keyboard: true,
@@ -33,12 +37,7 @@ export class FashionGeneratorComponent implements OnInit {
   currArmor = new Cp2020ArmorPiece();
   settings = new CP2020ArmorRandomSettings();
 
-  constructor(
-    private modalService: BsModalService,
-    private localStorageService: LocalStorageManagerService,
-    private saveFileService: SaveFileService,
-    private seo: SeoService,
-    private armorListService: ArmorListService) {
+  constructor() {
   }
 
   ngOnInit() {

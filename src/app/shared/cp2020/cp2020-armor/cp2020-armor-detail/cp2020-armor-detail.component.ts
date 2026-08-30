@@ -1,4 +1,3 @@
-import { get } from 'lodash';
 import { ArmorRandomGenSettingsService } from './../services/armor-random-gen-settings/armor-random-gen-settings.service';
 import { ArmorDataListService } from './../services/armor-data-list/armor-data-list.service';
 import { ArmorGeneratorService } from './../services/armor-generator/armor-generator.service';
@@ -13,10 +12,9 @@ import { faDice, faRedo, faSearch, faSave } from '@fortawesome/free-solid-svg-ic
 import {
   Component,
   OnInit,
-  Input,
-  Output,
-  EventEmitter,
-  OnChanges,
+  input,
+  output,
+  inject,
   TemplateRef,
   ViewChild,
   ElementRef,
@@ -33,16 +31,39 @@ import {
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 
 @Component({
-    selector: 'cs-cp2020-armor-detail',
-    templateUrl: './cp2020-armor-detail.component.html',
-    styleUrls: ['./cp2020-armor-detail.component.css'],
-    standalone: false
+  selector: 'cs-cp2020-armor-detail',
+  standalone: false,
+  templateUrl: './cp2020-armor-detail.component.html',
+  styleUrls: ['./cp2020-armor-detail.component.css'],
 })
 export class Cp2020ArmorDetailComponent implements OnInit, AfterViewInit {
+  // Fontawesome icons
   faDice = faDice;
   faRedo = faRedo;
   faSearch = faSearch;
   faSave = faSave;
+  
+  // Private / protected state & injections
+  private dice = inject(DiceService);
+  private armorDataAttributesService = inject(ArmorDataAttributesService);
+  private armorDataListService = inject(ArmorDataListService);
+  private armorCalculatorService = inject(ArmorCalculatorService);
+  private armorGeneratorService = inject(ArmorGeneratorService);
+  private randomSettings = inject(ArmorRandomGenSettingsService);
+  private modalService = inject(BsModalService);
+
+  // Public properties / signals
+  settings$ = this.randomSettings.settings;
+  armorDataList$ = this.armorDataListService.getData();
+
+  // Inputs & Outputs
+  armor = input<Cp2020ArmorPiece>();
+  updateArmor = output<Cp2020ArmorPiece>();
+
+  // View queries
+  @ViewChild('armorNameElem', { static: false })
+  armorNameInput: ElementRef;
+
 
   modalRef: BsModalRef;
   config = {
@@ -52,26 +73,13 @@ export class Cp2020ArmorDetailComponent implements OnInit, AfterViewInit {
 
   currArmor = new Cp2020ArmorPiece();
   armorAttributes = new Cp2020ArmorAttributeLists();
-  spValues = new Array<ArmorSpChartEntry>();
-
+  spValues: ArmorSpChartEntry[] = [];
   selectedClothing: PieceOfClothing;
   selectedQuality: ArmorOption;
   selectedStyle: ArmorOption;
   selectedWeight: string;
-  settings = new CP2020ArmorRandomSettings();
   isOverrideSP = false;
 
-  armorDataList = new Array<Cp2020ArmorPiece>();
-
-  // piece of clothes
-  @Input()
-  armor = new Cp2020ArmorPiece();
-
-  @Output()
-  updateArmor = new EventEmitter<Cp2020ArmorPiece>();
-
-  @ViewChild('armorNameElem', { static: false })
-  armorNameInput: ElementRef;
 
   get selectedSP(): ArmorSpChartEntry {
     return this.spValues.filter((sp) => sp.sp === this.currArmor.baseSP)[0];
@@ -85,7 +93,7 @@ export class Cp2020ArmorDetailComponent implements OnInit, AfterViewInit {
         this.currArmor.clothes.loc
       );
       this.calculateEV(value);
-      //this.update();
+      this.update();
     }
   }
 
@@ -107,38 +115,26 @@ export class Cp2020ArmorDetailComponent implements OnInit, AfterViewInit {
   }
 
   set overriddenSP(value: number) {
+    console.log('overriddenSP set to: ', value);
     this.currArmor.baseSP = value ?? this.currArmor.baseSP;
     this.currArmor.locations = this.armorCalculatorService.setLocationSP(
       value,
       this.currArmor.clothes.loc
     );
-    //this.update();
+    this.update();
   }
 
   constructor(
-    private dice: DiceService,
-    private armorDataAttributesService: ArmorDataAttributesService,
-    private armorDataListService: ArmorDataListService,
-    private armorCalculatorService: ArmorCalculatorService,
-    private armorGeneratorService: ArmorGeneratorService,
-    private randomSettings: ArmorRandomGenSettingsService,
-    private modalService: BsModalService
-  ) {}
+  ) { }
 
   ngOnInit() {
-    this.currArmor = new Cp2020ArmorPiece(this.armor);
+    this.currArmor = new Cp2020ArmorPiece(this.armor());
     this.selectedWeight = this.currArmor.clothes?.wt ?? '';
     this.armorDataAttributesService.getData().subscribe((data) => {
       this.armorAttributes = new Cp2020ArmorAttributeLists(data);
       this.setSelected();
     });
-    this.randomSettings.settings.subscribe((settings) => {
-      this.settings = settings;
-    });
 
-    this.armorDataListService.getData().subscribe((data) => {
-      this.armorDataList = data;
-    });
   }
 
   ngAfterViewInit(): void {
@@ -154,6 +150,7 @@ export class Cp2020ArmorDetailComponent implements OnInit, AfterViewInit {
     this.calcultateCost();
     this.calculateEV(this.selectedSP);
     this.calculateWeight();
+    this.update();
   }
 
   calcultateCost(): void {
@@ -179,7 +176,6 @@ export class Cp2020ArmorDetailComponent implements OnInit, AfterViewInit {
 
   changeClothing() {
     this.currArmor.clothes = this.selectedClothing;
-    this.calculateCostWtEV();
     this.spValues = this.armorAttributes.armorChart.filter(
       (sp) => sp.mod[this.currArmor.clothes.wt] !== undefined
     );
@@ -190,7 +186,7 @@ export class Cp2020ArmorDetailComponent implements OnInit, AfterViewInit {
       this.currArmor.baseSP,
       this.currArmor.clothes.loc
     );
-    //this.update();
+    this.calculateCostWtEV();
   }
 
   changeOption(event, option: ArmorOption) {
@@ -202,7 +198,7 @@ export class Cp2020ArmorDetailComponent implements OnInit, AfterViewInit {
     } else if (event.target.checked) {
       this.currArmor.options.push(option);
     }
-    //this.update();
+    this.update();
   }
 
   refresh() {
@@ -211,9 +207,9 @@ export class Cp2020ArmorDetailComponent implements OnInit, AfterViewInit {
     //this.update();
   }
 
-  generate() {
+  generate(settings: CP2020ArmorRandomSettings) {
     this.currArmor = this.armorGeneratorService.generate(
-      this.settings,
+      settings,
       this.dice,
       this.armorAttributes
     );
@@ -221,7 +217,7 @@ export class Cp2020ArmorDetailComponent implements OnInit, AfterViewInit {
     this.spValues = this.armorAttributes.armorChart.filter(
       (sp) => sp.mod[this.currArmor.clothes.wt] !== undefined
     );
-    //this.update();
+    this.update();
   }
 
   update() {
@@ -257,7 +253,7 @@ export class Cp2020ArmorDetailComponent implements OnInit, AfterViewInit {
       this.checkLocation('larm');
       this.checkLocation('rleg');
       this.checkLocation('lleg');
-      //this.update();
+      this.update();
     }
   }
 
@@ -276,7 +272,7 @@ export class Cp2020ArmorDetailComponent implements OnInit, AfterViewInit {
       this.currArmor.baseSP,
       this.currArmor.clothes.loc
     );
-    //this.update();
+    this.update();
   }
 
   addSourceArmor(armor: Cp2020ArmorPiece) {
@@ -289,7 +285,7 @@ export class Cp2020ArmorDetailComponent implements OnInit, AfterViewInit {
   showModal(template: TemplateRef<any>, returnFocus?: string) {
     this.modalRef = this.modalService.show(template, this.config);
     if (returnFocus) {
-      this.modalRef.onHidden.subscribe(() => {});
+      this.modalRef.onHidden.subscribe(() => { });
     }
   }
 
@@ -299,13 +295,13 @@ export class Cp2020ArmorDetailComponent implements OnInit, AfterViewInit {
     }
   }
 
-  setDetails(): void {
-    const index = this.armorDataList.findIndex(
+  setDetails(armorDataList: Cp2020ArmorPiece[]): void {
+    const index = armorDataList.findIndex(
       (armor) => armor.name === this.currArmor.name
     );
     if (index > -1) {
-      this.currArmor = new Cp2020ArmorPiece(this.armorDataList[index]);
-      //this.update();
+      this.currArmor = new Cp2020ArmorPiece(armorDataList[index]);
+      this.update();
     }
   }
 

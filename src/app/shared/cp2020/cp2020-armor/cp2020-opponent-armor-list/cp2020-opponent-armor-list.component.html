@@ -3,7 +3,7 @@
     <div class="col-12 col-md-4 csd-btn g-0">
       <h4
         class="d-inline-block csd-btn me-4"
-        (click)="isCollapsed = !isCollapsed"
+        (click)="isCollapsed.apply(!isCollapsed)"
         >
         ARMOR
         <fa-icon
@@ -13,7 +13,7 @@
           >
         </fa-icon>
       </h4>
-      @if (!isCollapsed) {
+      @if (!isCollapsed()) {
         <fa-icon
           [icon]="faDice"
           class="csd-btn csd-icon-btn ms-1"
@@ -37,7 +37,7 @@
         </fa-icon>
       }
     </div>
-    @if (!isCollapsed) {
+    @if (!isCollapsed()) {
       <div class="col-1 text-center g-0 small d-none d-md-inline-block">SP</div>
       <div
         class="col-1 text-center g-0 small d-none d-md-inline-block text-truncate"
@@ -64,7 +64,7 @@
       <div class="col-1 text-center g-0 small d-none d-md-inline-block">EV</div>
     }
   </div>
-  @if (!isCollapsed) {
+  @if (!isCollapsed()) {
     @if (currArmorBlock.armorPieces.length < 1) {
       <div class="row small">
         <div class="col border border-dark">&nbsp;</div>
@@ -78,7 +78,7 @@
         <div class="col-1 text-center border border-dark"></div>
       </div>
     }
-    @for (armor of currArmorBlock.armorPieces; track armor; let i = $index) {
+    @for (armor of currArmorBlock.armorPieces; track $index; let i = $index) {
       <div
         class="row small"
         >

@@ -12,11 +12,11 @@ import {
 } from './../models';
 import {
   Component,
-  Input,
-  Output,
+  input,
+  output,
+  inject,
   OnInit,
   TemplateRef,
-  EventEmitter,
   ViewChild,
   ElementRef,
   ViewChildren,
@@ -35,10 +35,10 @@ import {
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 
 @Component({
-    selector: 'cs-cp2020-armor-section',
-    templateUrl: './cp2020-armor-section.component.html',
-    styleUrls: ['./cp2020-armor-section.component.css'],
-    standalone: false
+  selector: 'cs-cp2020-armor-section',
+  templateUrl: './cp2020-armor-section.component.html',
+  styleUrls: ['./cp2020-armor-section.component.css'],
+  standalone: false
 })
 export class Cp2020ArmorSectionComponent implements OnInit {
   faDice = faDice;
@@ -47,6 +47,22 @@ export class Cp2020ArmorSectionComponent implements OnInit {
   faTrash = faTrash;
   faSave = faSave;
   faWrench = faWrench;
+
+  private randomSettingsService = inject(ArmorRandomGenSettingsService);
+  private modalService = inject(BsModalService);
+  private dice = inject(DiceService);
+  private armorAttributeService = inject(ArmorDataAttributesService);
+  private armorGeneratorService = inject(ArmorGeneratorService);
+  
+  isCollapsed = input<boolean>(false);
+  armorBlock = input<Cp2020ArmorBlock>(new Cp2020ArmorBlock());
+  changeArmor = output<Cp2020ArmorBlock>();
+
+  @ViewChild('armorTitleElem', { static: false })
+  armorTitleHeader: ElementRef;
+
+  @ViewChildren('armorNameElem')
+  armorNameElemList: QueryList<ElementRef>;
 
   faChevronRight = faChevronRight;
   faChevronDown = faChevronDown;
@@ -69,41 +85,22 @@ export class Cp2020ArmorSectionComponent implements OnInit {
   }
 
   get columnOne(): Array<Cp2020ArmorPiece> {
-    const len = Math.ceil(this.armorBlock.armorPieces.length / 2);
-    return this.armorBlock.armorPieces.slice(0, len);
+    const len = Math.ceil(this.armorBlock().armorPieces.length / 2);
+    return this.armorBlock().armorPieces.slice(0, len);
   }
 
   get columnTwo(): Array<Cp2020ArmorPiece> {
-    const len = Math.ceil(this.armorBlock.armorPieces.length / 2);
-    return this.armorBlock.armorPieces.slice(len);
+    const len = Math.ceil(this.armorBlock().armorPieces.length / 2);
+    return this.armorBlock().armorPieces.slice(len);
   }
 
   get totalCost(): number {
-    return this.armorBlock?.armorPieces?.reduce((total, armor) => total + armor.cost,0);
+    return this.armorBlock()?.armorPieces?.reduce((total, armor) => total + armor.cost, 0);
   }
 
-  @Input()
-  isCollapsed = false;
-
-  @Input()
-  armorBlock = new Cp2020ArmorBlock();
-
-  @Output()
-  changeArmor = new EventEmitter<Cp2020ArmorBlock>();
-
-  @ViewChild('armorTitleElem', { static: false })
-  armorTitleHeader: ElementRef;
-
-  @ViewChildren('armorNameElem')
-  armorNameElemList: QueryList<ElementRef>;
 
   constructor(
-    private randomSettingsService: ArmorRandomGenSettingsService,
-    private modalService: BsModalService,
-    private dice: DiceService,
-    private armorAttributeService: ArmorDataAttributesService,
-    private armorGeneratorService: ArmorGeneratorService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.randomSettingsService.settings.subscribe((settings) => {
@@ -117,7 +114,7 @@ export class Cp2020ArmorSectionComponent implements OnInit {
 
   generate() {
     this.numberOfPieces = this.numberOfPieces < 1 ? 1 : this.numberOfPieces;
-    this.armorBlock.armorPieces.push(
+    this.armorBlock().armorPieces.push(
       ...this.armorGeneratorService.generateArray(
         this.settings,
         this.dice,
@@ -131,9 +128,9 @@ export class Cp2020ArmorSectionComponent implements OnInit {
 
   activePiece(event, index: number) {
     if (event.target.checked) {
-      this.armorBlock.activatePiece(index);
+      this.armorBlock().activatePiece(index);
     } else {
-      this.armorBlock.deactivatePiece(index);
+      this.armorBlock().deactivatePiece(index);
     }
     this.update();
   }
@@ -141,23 +138,23 @@ export class Cp2020ArmorSectionComponent implements OnInit {
   saveArmor() {
     if (this.selectedIndex > -1) {
       // is an edit
-      this.armorBlock.updatePiece(this.selectedArmor, this.selectedIndex);
+      this.armorBlock().updatePiece(this.selectedArmor, this.selectedIndex);
     } else {
       // is a new item
       this.selectedArmor.name = this.selectedArmor.name || `armor piece`;
-      this.armorBlock.addPiece(this.selectedArmor);
+      this.armorBlock().addPiece(this.selectedArmor);
     }
     this.update();
   }
 
   deleteArmor(index: number) {
-    this.armorBlock.removePiece(index);
+    this.armorBlock().removePiece(index);
     this.update();
     this.armorTitleHeader.nativeElement.focus();
   }
 
   repair(armor: Cp2020ArmorPiece) {
-    armor.locations = this.armorBlock.repairArmorAllLocations(
+    armor.locations = this.armorBlock().repairArmorAllLocations(
       armor.baseSP,
       armor.locations
     );
@@ -167,7 +164,7 @@ export class Cp2020ArmorSectionComponent implements OnInit {
   selectIndex(index: number, template: TemplateRef<any>) {
     this.selectedIndex = index;
     this.selectedArmor = new Cp2020ArmorPiece(
-      this.armorBlock.armorPieces[this.selectedIndex]
+      this.armorBlock().armorPieces[this.selectedIndex]
     );
     this.showModal(template, 'edit', index);
   }
@@ -181,11 +178,11 @@ export class Cp2020ArmorSectionComponent implements OnInit {
   }
 
   update() {
-    this.changeArmor.emit(this.armorBlock);
+    this.changeArmor.emit(this.armorBlock());
   }
 
   updateSettings(settings: CP2020ArmorRandomSettings) {
-    this.armorBlock.isLayerEVCalcEnabled = settings.isLayerCalculationEnabled;
+    this.armorBlock().isLayerEVCalcEnabled = settings.isLayerCalculationEnabled;
     this.update();
   }
 

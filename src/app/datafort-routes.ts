@@ -53,7 +53,7 @@ export const mainRoutes: Routes = [
   {
     path: 'apps/fashcalc',
     loadChildren: () =>
-      import('./app-fashion-generator/app-fashion-generator.module').then(
+      import('./features/app-cp2020-fashion-generator/app-fashion-generator.module').then(
         (m) => m.AppFashionGeneratorModule
       ),
   },

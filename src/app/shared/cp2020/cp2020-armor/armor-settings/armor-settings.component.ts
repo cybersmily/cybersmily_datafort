@@ -1,7 +1,8 @@
 import { ArmorRandomGenSettingsService } from './../services/armor-random-gen-settings/armor-random-gen-settings.service';
 import { CP2020ArmorRandomSettings, Cp2020ArmorAttributeLists } from './../models';
-import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, inject, OnInit, output } from '@angular/core';
 import { ArmorDataAttributesService } from '../services';
+import { tap } from 'rxjs';
 
 @Component({
     selector: 'cs-armor-settings',
@@ -10,20 +11,21 @@ import { ArmorDataAttributesService } from '../services';
     standalone: false
 })
 export class ArmorSettingsComponent implements OnInit {
+  private armorDataAttributesService = inject(ArmorDataAttributesService);
+  private randomSettingsService = inject(ArmorRandomGenSettingsService);
+  updateSettings = output<CP2020ArmorRandomSettings>();
 
   currSettings = new CP2020ArmorRandomSettings();
   armorAttributes = new Cp2020ArmorAttributeLists();
 
-  @Output()
-  updateSettings:EventEmitter<CP2020ArmorRandomSettings> = new EventEmitter<CP2020ArmorRandomSettings>();
-
-  constructor(private armorDataAttributesService: ArmorDataAttributesService,
-    private randomSettingsService: ArmorRandomGenSettingsService) { }
+  constructor() { }
 
   ngOnInit(): void {
-    this.randomSettingsService.settings.subscribe( settings => {
-      this.currSettings = settings;
-    });
+    this.randomSettingsService.settings
+    .pipe(tap( settings => {
+        this.currSettings = settings;
+    }));
+    
     this.armorDataAttributesService.getData()
     .subscribe(data => {
       this.armorAttributes = data;
