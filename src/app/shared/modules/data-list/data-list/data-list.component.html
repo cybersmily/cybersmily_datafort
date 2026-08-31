@@ -1,6 +1,6 @@
 <div>
   <div class="bg-secondary text-light text-uppercase row font-weight-bold">
-    @for (col of columnsParameters; track $index) {
+    @for (col of columnsParameters(); track $index) {
       <div
         [ngClass]="col.headerClass"
         class="p-0 p-md-1 p-lg-2"
@@ -15,7 +15,7 @@
     }
   </div>
   <div class="text-xsmall row">
-    @for (col of columnsParameters; track $index) {
+    @for (col of columnsParameters(); track $index) {
       <div
         [ngClass]="col.class"
         class="p-0 p-md-1 p-lg-2"
@@ -54,7 +54,7 @@
     }
   </div>
   @for (
-    entry of dataList
+    entry of dataList()
     | filterby : searchFilter
     | sourcebookFilter : sourceFilter
     | orderby : sortOrder
@@ -67,7 +67,7 @@
     }"
       (click)="rowClick(entry)"
       >
-      @for (col of columnsParameters; track  $index) {
+      @for (col of columnsParameters(); track  $index) {
         @if (!col.isSourcebook) {
           <div
             [ngClass]="col.class"

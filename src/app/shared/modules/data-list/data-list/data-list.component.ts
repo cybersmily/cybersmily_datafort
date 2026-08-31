@@ -1,34 +1,29 @@
 import { SearchFilters } from './../../../models/search-filters';
 import { faSortUp, faSortDown } from '@fortawesome/free-solid-svg-icons';
-import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, input, OnInit, output } from '@angular/core';
 import { DataListColumnParameters } from '../models/data-list-parameters';
 import { get } from 'lodash';
 
 @Component({
     selector: 'cs-data-list',
     templateUrl: './data-list.component.html',
+
     styleUrls: ['./data-list.component.css'],
     standalone: false
 })
 export class DataListComponent implements OnInit {
   faSortUp = faSortUp;
   faSortDown = faSortDown;
+
+  dataList = input<Array<any>>([]);
+  columnsParameters = input<Array<DataListColumnParameters>>([]);
+  selectable = input<boolean>(false);
+  selectRow = output<any>();
+
   searchFilter: SearchFilters = {};
   sourceFilter: string = '';
   sortOrder: Array<{ prop: string; desc: boolean }> = [];
-
-  @Input()
-  dataList: Array<any> = [];
-
-  @Input()
-  columnsParameters: Array<DataListColumnParameters> = [];
-
-  @Input()
-  selectable: boolean = false;
-
-  @Output()
-  selectRow: EventEmitter<any> = new EventEmitter<any>();
-
+  
   constructor() {}
 
   ngOnInit(): void {
@@ -36,7 +31,7 @@ export class DataListComponent implements OnInit {
   }
 
   initialize(): void {
-    this.sortOrder = this.columnsParameters
+    this.sortOrder = this.columnsParameters()
       ?.map((param) => {
         if (param.filters) {
           this.searchFilter[param.property] = {
