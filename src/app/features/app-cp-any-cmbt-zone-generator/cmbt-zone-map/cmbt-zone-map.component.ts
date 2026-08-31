@@ -6,10 +6,11 @@ import { CmbtZoneBuildingService } from '../../../shared/services/cmbt-zone/cmbt
 import { CmbtZoneStreetObjectService } from '../../../shared/services/cmbt-zone/cmbt-zone-street-object.service';
 import { faDice, faFilePdf } from '@fortawesome/free-solid-svg-icons';
 import { DiceService } from '../../../shared/services/dice/dice.service';
-import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef, inject, numberAttribute } from '@angular/core';
 import { CmbtZoneBlock, CmbtZonePath, CmbtZoneBuilding, CmbtZoneBuildingType } from '../../../shared/models/cmbtzone/cmbt-zone-block';
 import { Coord } from './../../app-cp2020-netrun-navigator/models';
 import { CmbtZoneEvent } from '../../../shared/models/cmbtzone/cmbt-zone-event';
+import { map, Observable, tap } from 'rxjs';
 
 @Component({
     selector: 'cs-cmbt-zone-map',
@@ -21,29 +22,33 @@ export class CmbtZoneMapComponent implements OnInit {
   faDice = faDice;
   faFilePdf = faFilePdf;
 
+  private diceService = inject( DiceService);
+  private objectService = inject( CmbtZoneStreetObjectService);
+  private buildingService = inject( CmbtZoneBuildingService);
+  private blockService = inject( CmbtZoneBlockService);
+  private eventService = inject( CmbtZoneEventService);
+
   labels = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
+  streetObjects$: Observable<Array<string>>;
+  streetEvents$: Observable<Array<CmbtZoneEvent>>;
+  blockLayouts$: Observable<Array<CmbtZoneBlock>>;
+  buildings$: Observable<Array<Array<string>>>;
+
+  blocks: Array<Coord> = new Array<Coord>();
   buildings: Array<Array<string>> = new Array<Array<string>>();
-  streetObjects: Array<string> = new Array<string>();
-  streetEvents: Array<CmbtZoneEvent> = new Array<CmbtZoneEvent>();
   streetEventTime: CMBT_ZONE_EVENT_TIME = CMBT_ZONE_EVENT_TIME.daytime;
   streetEventCount = 1;
 
-  blocks: Array<Coord> = new Array<Coord>();
-  blockLayouts: Array<CmbtZoneBlock> = new Array<CmbtZoneBlock>();
-
+  
   @ViewChild('cmbtZoneMapSVG')
   cmbtZoneMapSVG: ElementRef;
 
   get reversedBlocks(): Array<CmbtZoneBlock> {
-    return this.blockLayouts.slice().reverse();
+    return [];
   }
 
-  constructor(private diceService: DiceService,
-    private objectService: CmbtZoneStreetObjectService,
-    private buildingService: CmbtZoneBuildingService,
-    private blockService: CmbtZoneBlockService,
-    private eventService: CmbtZoneEventService
+  constructor(
   ) { }
 
   ngOnInit(): void {
@@ -87,49 +92,31 @@ export class CmbtZoneMapComponent implements OnInit {
   }
 
   rollBuildings() {
-    this.blockLayouts = new Array<CmbtZoneBlock>();
-    this.blockService.createBlock(this.diceService, 12)
-      .subscribe(data => {
-        this.blockLayouts = data;
-        const numOfBuildings = this.blockLayouts.reduce((a, b) => a + b.numOfBuildings, 0);
-        this.buildingService.createBuildings(numOfBuildings, this.diceService)
-          .subscribe(list => {
-            const listLength = list.length;
-            this.buildings = new Array<Array<string>>();
-            this.blockLayouts.forEach( block => {
-              this.buildings.push(list.splice(0, block.numOfBuildings));
-            });
-          });
-      });
+    this.blockLayouts$ = this.blockService.createBlocks(this.diceService, 12)
+    .pipe(tap( data => {
+      const numOfBuildings = data.reduce((a, b) => a + b.numOfBuildings, 0);
+      this.buildings$ = this.buildingService.createBuildings(numOfBuildings, this.diceService)
+      .pipe( map(list => {
+        const buildings = new Array<Array<string>>();
+        data.forEach(block => { buildings.push(list.splice(0,block.numOfBuildings))});
+        return buildings.reverse();
+      }));
+    }));
   }
 
   rollStreetObjects() {
     const numOfObjects = this.diceService.rollMoreDice('2d10').total;
-    this.streetObjects = new Array<string>();
-    this.objectService
-      .createTrash(numOfObjects, this.diceService)
-      .subscribe(list => {
-        this.streetObjects = list;
-      });
+    this.streetObjects$ = this.objectService
+      .createTrash(numOfObjects, this.diceService);
   }
 
   rollStreetEvents() {
-    if (this.streetEventCount < 2) {
-        this.eventService.createEvent(this.diceService, this.streetEventTime)
-        .subscribe( event => {
-        this.streetEvents.push(event);
-        });
-    } else {
-      this.eventService.createEvents(this.streetEventCount, this.diceService, this.streetEventTime)
-      .subscribe( events => {
-        this.streetEvents = events;
-      });
-    }
+    this.streetEvents$ = this.eventService.createEvents(this.streetEventCount, this.diceService, this.streetEventTime);
   }
 
   printPDF() {
       const pdf: CmbtZoneToPDF = new CmbtZoneToPDF();
-      pdf.generatePdf(this.blocks, this.blockLayouts, this.buildings, this.cmbtZoneMapSVG.nativeElement);
+      pdf.generatePdf(this.blocks, [], this.buildings, this.cmbtZoneMapSVG.nativeElement);
   }
 
 

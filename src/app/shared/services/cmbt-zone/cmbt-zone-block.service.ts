@@ -4,17 +4,18 @@ import { JsonDataFiles } from './../file-services';
 import { Observable, of } from 'rxjs';
 import { CmbtZoneBlock } from './../../models/cmbtzone/cmbt-zone-block';
 import { DataService } from './../file-services';
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 
 @Injectable({
   providedIn: 'root',
 })
 export class CmbtZoneBlockService {
   _blockData: Array<CmbtZoneBlock>;
+  private dataService = inject(DataService);
 
-  constructor(private dataService: DataService) {}
+  constructor() {}
 
-  createBlock(
+  createBlocks(
     dice: DiceService,
     numBlocks: number
   ): Observable<Array<CmbtZoneBlock>> {
