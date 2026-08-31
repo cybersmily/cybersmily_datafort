@@ -30,8 +30,8 @@
 .csdDatafortIcon.geo { height: 35px; margin: 2px 2px; }
 .csdDatafortIcon.lunar { height: 35px; margin: 2px 2px; }
 :host {position: absolute; z-index: 300;}
-:host >>> .csdDatafortTooltip {width: 300px;}
-:host >>> div.tooltip-inner { max-width: 300px;}
+:host ::ng-deep .csdDatafortTooltip {width: 300px;}
+:host ::ng-deep div.tooltip-inner { max-width: 300px;}
 .csd-nrNavBtn { margin-top: 8px; margin-bottom: 8px;}
 
 

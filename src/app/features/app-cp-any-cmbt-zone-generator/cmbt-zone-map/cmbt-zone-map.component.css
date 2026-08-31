@@ -6,13 +6,13 @@
   width: 50px;
 }
 
-:host >>> .customClass div.card-header, .customClass div.panel-heading {
+:host ::ng-deep .customClass div.card-header, .customClass div.panel-heading {
   padding: 0px 0px !important;
   background-color:#fff;
   color: #000;
 }
 
-:host >>> .customClass .btn-link {
+:host ::ng-deep .customClass .btn-link {
   font-weight: bold;
   text-decoration: none;
 }
