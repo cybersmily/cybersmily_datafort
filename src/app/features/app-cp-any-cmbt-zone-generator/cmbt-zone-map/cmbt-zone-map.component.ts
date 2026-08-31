@@ -99,7 +99,8 @@ export class CmbtZoneMapComponent implements OnInit {
       .pipe( map(list => {
         const buildings = new Array<Array<string>>();
         data.forEach(block => { buildings.push(list.splice(0,block.numOfBuildings))});
-        return buildings.reverse();
+        this.buildings = buildings.reverse()
+        return this.buildings;
       }));
     }));
   }
