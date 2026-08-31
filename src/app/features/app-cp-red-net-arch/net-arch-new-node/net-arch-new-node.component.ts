@@ -21,7 +21,6 @@ export class NetArchNewNodeComponent implements OnInit {
 
   programList: Array<NetArchProgram> = new Array<NetArchProgram>();
   selectedProgram: NetArchProgram;
-  selectedColor: string;
   selectedNode: CPRedNetArchNode = new CPRedNetArchNode();
 
   node = input( new CPRedNetArchNode());
@@ -38,7 +37,7 @@ export class NetArchNewNodeComponent implements OnInit {
     this.chartService.programs.subscribe(data => {
       this.programList = data.sort( (a, b) => a.name.localeCompare(b.name));
     });
-    this.selectedNode = new CPRedNetArchNode(this.node);
+    this.selectedNode = new CPRedNetArchNode(this.node());
   }
 
   saveNode() {
@@ -117,22 +116,14 @@ export class NetArchNewNodeComponent implements OnInit {
     this.update();
   }
 
-  changeBgColor() {
-    this.selectedNode.bgColor = this.selectedColor;
+  changeBgColor($event) {
+    this.selectedNode.bgColor = $event.target.value;
     this.update();
   }
 
-  changeIconColor() {
-    this.selectedNode.color = this.selectedColor;
+  changeIconColor($event) {
+    this.selectedNode.color = $event.target.value;
     this.update();
-  }
-
-  changeColor($event: ColorEvent) {
-    this.selectedColor = $event.color.hex;
-  }
-
-  setSelectedColor(color: string) {
-    this.selectedColor = color;
   }
 
   deleteProgram(index: number) {

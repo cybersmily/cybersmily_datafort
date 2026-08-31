@@ -10,12 +10,12 @@ import { ColorEvent } from 'ngx-color';
     styleUrls: ['./net-arch-settings.component.css'],
     standalone: false
 })
-export class NetArchSettingsComponent implements OnInit {
+export class NetArchSettingsComponent {
   faRedo = faRedo;
 
   iconColors = input(new CPRedIconTypeSettings());
   updateColors = output<CPRedIconTypeSettings>();
-  private modalService = inject(BsModalService)
+  private modalService = inject(BsModalService);
 
   modalRef: BsModalRef;
   config = {
@@ -23,61 +23,48 @@ export class NetArchSettingsComponent implements OnInit {
     class: 'modal-dialog-centered'
   };
 
-  selectedColor = '';
-
   constructor() { }
 
-  ngOnInit(): void {
-  }
-
-  changeColor($event: ColorEvent) {
-    this.selectedColor = $event.color.hex;
-  }
-
-  setSelectedColor(color: string) {
-    this.selectedColor = color;
-  }
-
-  setColor(type: string) {
+  setColor(color: string, type: NRColorSetting) : void  {
     if (type === 'Program') {
-      this.iconColors().program.color = this.selectedColor;
+      this.iconColors().program.color = color;
     } else if(type === 'File') {
-      this.iconColors().file.color = this.selectedColor;
+      this.iconColors().file.color = color;
     }
     else if(type === 'Password') {
-      this.iconColors().password.color = this.selectedColor;
+      this.iconColors().password.color = color;
     }
     else if(type === 'Controller Node') {
-      this.iconColors().controlNode.color = this.selectedColor;
+      this.iconColors().controlNode.color = color;
     }
     else if(type === 'background') {
-      this.iconColors().background = this.selectedColor;
+      this.iconColors().background = color;
     }
     else if(type === 'foreground') {
-      this.iconColors().foreground = this.selectedColor;
+      this.iconColors().foreground = color;
     }
     else if(type === 'border') {
-      this.iconColors().border = this.selectedColor;
+      this.iconColors().border = color;
     }
     this.updateColors.emit(this.iconColors());
   }
 
-  setBgColor(type: string) {
+  setBgColor(color: string, type: NRColorSetting) : void  {
     if (type === 'Program') {
-      this.iconColors().program.bgColor = this.selectedColor;
+      this.iconColors().program.bgColor = color;
     } else if(type === 'File') {
-      this.iconColors().file.bgColor = this.selectedColor;
+      this.iconColors().file.bgColor = color;
     }
     else if(type === 'Password') {
-      this.iconColors().password.bgColor = this.selectedColor;
+      this.iconColors().password.bgColor = color;
     }
     else if(type === 'Controller Node') {
-      this.iconColors().controlNode.bgColor = this.selectedColor;
+      this.iconColors().controlNode.bgColor = color;
     }
     this.updateColors.emit(this.iconColors());
   }
 
-  resetColor(type: string) {
+  resetColor(type: NRColorSetting) : void  {
     const base = new CPRedIconTypeSettings();
     if (type === 'Program') {
       this.iconColors().program.color = base.program.color;
@@ -93,7 +80,7 @@ export class NetArchSettingsComponent implements OnInit {
     this.updateColors.emit(this.iconColors());
   }
 
-  resetBgColor(color: string, type: string) {
+  resetBgColor(type: NRColorSetting) : void  {
     const base = new CPRedIconTypeSettings();
     if (type === 'Program') {
       this.iconColors().program.bgColor = base.program.bgColor;
@@ -109,12 +96,14 @@ export class NetArchSettingsComponent implements OnInit {
     this.updateColors.emit(this.iconColors());
   }
 
-  showModal(template: TemplateRef<any>) {
+  showModal(template: TemplateRef<any>) : void  {
     this.modalRef = this.modalService.show(template, this.config);
   }
 
-  reset() {
+  reset() : void  {
     this.iconColors.apply( new CPRedIconTypeSettings());
     this.updateColors.emit(this.iconColors());
   }
 }
+
+type NRColorSetting = 'Program' | 'File' | 'Password' | 'Controller Node' | 'background' | 'foreground'  | 'border';  
