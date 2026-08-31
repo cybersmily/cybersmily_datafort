@@ -1,8 +1,7 @@
 import { faRedo } from '@fortawesome/free-solid-svg-icons';
 import { CPRedIconTypeSettings } from './../models';
-import { Component, inject, input, OnInit, output, TemplateRef } from '@angular/core';
+import { Component, inject, input, output, TemplateRef } from '@angular/core';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
-import { ColorEvent } from 'ngx-color';
 
 @Component({
     selector: 'cs-net-arch-settings',

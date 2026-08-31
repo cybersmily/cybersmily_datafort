@@ -1,8 +1,7 @@
 import { CPRedNetArchChartsService } from './../service/c-p-red-net-arch-charts.service';
 import { faFile, faSave, faSkullCrossbones, faCogs, faLock, faPlus, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { CPRedIconTypeSettings, CPRedNetArchNode, NetArchProgram } from './../models';
-import { Component, EventEmitter, input, OnInit, output, inject } from '@angular/core';
-import { ColorEvent } from 'ngx-color';
+import { Component, input, OnInit, output, inject } from '@angular/core';
 
 @Component({
     selector: 'cs-net-arch-new-node',

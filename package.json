@@ -40,7 +40,6 @@
     "jspdf": "^4.2.1",
     "lodash": "^4.18.1",
     "ngx-bootstrap": "^21.2.1",
-    "ngx-color": "^10.1.0",
     "ngx-drag-drop": "^21.0.6",
     "ngx-image-compress": "^18.1.7",
     "ngx-ui-loader": "^19.0.0",
