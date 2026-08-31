@@ -11,6 +11,11 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
+            "allowedCommonJsDependencies": [
+              "lodash",
+              "jspdf",
+              "save-svg-as-png"
+            ],
             "aot": true,
             "outputPath": {
               "base": "dist"
@@ -129,24 +134,9 @@
           }
         },
         "test": {
-          "builder": "@angular-devkit/build-angular:karma",
+          "builder": "@angular/build:unit-test",
           "options": {
-            "main": "src/test.ts",
-            "karmaConfig": "./karma.conf.js",
-            "polyfills": [],
-            "tsConfig": "src/tsconfig.spec.json",
-            "scripts": [],
-            "styles": ["src/css/styles.css"],
-            "sourceMap": false,
-            "codeCoverage": true,
-            "assets": [
-              "src/assets",
-              "src/favicon.ico",
-              "src/json",
-              "src/img",
-              "src/html",
-              "src/web.config"
-            ]
+            "tsConfig": "src/tsconfig.spec.json"
           }
         }
       }

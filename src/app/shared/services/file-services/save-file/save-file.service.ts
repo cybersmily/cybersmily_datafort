@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { saveAs } from 'file-saver';
+import { saveAs } from 'file-saver-es';
 import { svgAsPngUri } from 'save-svg-as-png';
 
 @Injectable({

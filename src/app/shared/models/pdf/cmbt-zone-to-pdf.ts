@@ -1,6 +1,5 @@
 import { CmbtZonePath } from './../cmbtzone/cmbt-zone-block';
 import { jsPDF } from 'jspdf';
-import 'svg2pdf.js'
 import { Coord } from './../coord';
 import { CmbtZoneBlock } from '../cmbtzone/cmbt-zone-block';
 
@@ -25,12 +24,9 @@ export class CmbtZoneToPDF {
     doc.setFont(this._font, 'normal');
     doc.setFontSize(this._fontSize);
 
-    doc.svg(svg, {x: 5, y: 5, width:200, height:260})
-    .then(() => {
-      this.createSecondPage(doc, blocksDescriptions);
-      doc.save('CombatZone.pdf');
-     })
-    .catch((err) => console.error(err));
+    doc.addSvgAsImage(svg, 5,5, 200, 260);
+    this.createSecondPage(doc, blocksDescriptions);
+    doc.save('CombatZone.pdf');
   }
 
   setupDoc(): jsPDF {
