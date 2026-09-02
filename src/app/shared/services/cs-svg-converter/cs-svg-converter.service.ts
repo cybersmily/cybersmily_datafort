@@ -20,8 +20,6 @@ export class CsSvgConverterService {
         return;
       }
       const rect = svgElement.getBoundingClientRect();
-      const width = rect.width || 200;
-      const height = rect.height || 200;
       const serializer = new XMLSerializer();
       const svgString = serializer.serializeToString(svgElement);
       const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
@@ -30,6 +28,8 @@ export class CsSvgConverterService {
       img.src = url;
       img.onload = () => {
         const canvas = document.createElement('canvas');
+        const width = img.width || rect.width || svgElement.clientWidth ||  500;
+        const height = img.height || rect.height || svgElement.clientHeight ||  700;
         canvas.width = width;
         canvas.height = height;
         const ctx = canvas.getContext('2d');
