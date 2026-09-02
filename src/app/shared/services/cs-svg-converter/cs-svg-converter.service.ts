@@ -45,7 +45,6 @@ export class CsSvgConverterService {
         downloadLink.href = pngDataUrl;
         downloadLink.download = `converted-image.${format}`;
         document.body.appendChild(downloadLink);
-        downloadLink.click();
         document.body.removeChild(downloadLink);
         URL.revokeObjectURL(url);
         resolve(pngDataUrl);

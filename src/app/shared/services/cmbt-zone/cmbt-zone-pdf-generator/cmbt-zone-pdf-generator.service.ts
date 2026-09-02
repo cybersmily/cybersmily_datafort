@@ -1,12 +1,15 @@
-import { CmbtZonePath } from './../cmbtzone/cmbt-zone-block';
+import { Injectable, inject } from '@angular/core';
+import { CsSvgConverterService } from './../../cs-svg-converter/cs-svg-converter.service';
 import { jsPDF } from 'jspdf';
-import { Coord } from './../coord';
-import { CsSvgConverterService } from './../../services/cs-svg-converter/cs-svg-converter.service';
-import { inject } from '@angular/core';
-// import { * } from 'canvg';
+import { CmbtZonePath } from './../../../models/cmbtzone';
+import { Coord } from './../../../models/coord';
 
-export class CmbtZoneToPDF {
-  private svgConverterService = inject(CsSvgConverterService);
+@Injectable({
+  providedIn: 'root',
+})
+export class CmbtZonePdfGeneratorService {
+  svgConverterService = inject(CsSvgConverterService);
+
   private _left = 5;
   private _lineheight = 7;
   private _fontSize = 11;
@@ -27,9 +30,7 @@ export class CmbtZoneToPDF {
       doc.addImage(data, 'PNG', 5, 5, 200, 260);
       this.createSecondPage(doc, blocksDescriptions);
       doc.save('CombatZone.pdf');
-    });
-    //this.exportSvgToPdf(doc, svg, 5, 5, 200, 260);
-    
+    });    
   }
 
   setupDoc(): jsPDF {
@@ -135,5 +136,4 @@ export class CmbtZoneToPDF {
     return line + this._lineheight;
   }
 
-  
 }

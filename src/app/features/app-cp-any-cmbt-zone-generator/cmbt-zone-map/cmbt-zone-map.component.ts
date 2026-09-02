@@ -1,13 +1,13 @@
 import { CMBT_ZONE_EVENT_TIME } from '../../../shared/models/cmbtzone/cmb-zone-event-time';
 import { CmbtZoneEventService } from '../../../shared/services/cmbt-zone/cmbt-zone-event.service';
-import { CmbtZoneToPDF } from '../../../shared/models/pdf/cmbt-zone-to-pdf';
 import { CmbtZoneBlockService } from '../../../shared/services/cmbt-zone/cmbt-zone-block.service';
 import { CmbtZoneBuildingService } from '../../../shared/services/cmbt-zone/cmbt-zone-building.service';
 import { CmbtZoneStreetObjectService } from '../../../shared/services/cmbt-zone/cmbt-zone-street-object.service';
 import { faDice, faFilePdf } from '@fortawesome/free-solid-svg-icons';
 import { DiceService } from '../../../shared/services/dice/dice.service';
-import { Component, OnInit, ViewChild, ElementRef, inject, numberAttribute } from '@angular/core';
-import { CmbtZoneBlock, CmbtZonePath, CmbtZoneBuilding, CmbtZoneBuildingType } from '../../../shared/models/cmbtzone/cmbt-zone-block';
+import { Component, OnInit, ViewChild, ElementRef, inject } from '@angular/core';
+import { CmbtZonePdfGeneratorService } from '../../../shared/services/cmbt-zone/cmbt-zone-pdf-generator/cmbt-zone-pdf-generator.service';
+import { CmbtZoneBlock, CmbtZoneBuilding } from '../../../shared/models/cmbtzone/cmbt-zone-block';
 import { Coord } from './../../app-cp2020-netrun-navigator/models';
 import { CmbtZoneEvent } from '../../../shared/models/cmbtzone/cmbt-zone-event';
 import { map, Observable, tap } from 'rxjs';
@@ -27,6 +27,7 @@ export class CmbtZoneMapComponent implements OnInit {
   private buildingService = inject( CmbtZoneBuildingService);
   private blockService = inject( CmbtZoneBlockService);
   private eventService = inject( CmbtZoneEventService);
+  private pdfGeneratorService = inject(CmbtZonePdfGeneratorService);
 
   labels = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
@@ -113,11 +114,10 @@ export class CmbtZoneMapComponent implements OnInit {
 
   rollStreetEvents() {
     this.streetEvents$ = this.eventService.createEvents(this.streetEventCount, this.diceService, this.streetEventTime);
-  }
+  } 
 
   printPDF() {
-      const pdf: CmbtZoneToPDF = new CmbtZoneToPDF();
-      pdf.generatePdf( this.buildings, this.cmbtZoneMapSVG.nativeElement);
+      this.pdfGeneratorService.generatePdf( this.buildings, this.cmbtZoneMapSVG.nativeElement);
   }
 
 
