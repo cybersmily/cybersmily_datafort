@@ -117,7 +117,7 @@ export class CmbtZoneMapComponent implements OnInit {
 
   printPDF() {
       const pdf: CmbtZoneToPDF = new CmbtZoneToPDF();
-      pdf.generatePdf(this.blocks, [], this.buildings, this.cmbtZoneMapSVG.nativeElement);
+      pdf.generatePdf( this.buildings, this.cmbtZoneMapSVG.nativeElement);
   }
 
 

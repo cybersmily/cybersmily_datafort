@@ -1,13 +1,14 @@
 import { CmbtZonePath } from './../cmbtzone/cmbt-zone-block';
 import { jsPDF } from 'jspdf';
 import { Coord } from './../coord';
-import { CmbtZoneBlock } from '../cmbtzone/cmbt-zone-block';
+import { CsSvgConverterService } from './../../services/cs-svg-converter/cs-svg-converter.service';
+import { inject } from '@angular/core';
+// import { * } from 'canvg';
 
 export class CmbtZoneToPDF {
+  private svgConverterService = inject(CsSvgConverterService);
   private _left = 5;
-  private _top = 2;
   private _lineheight = 7;
-  private _midPage = 105;
   private _fontSize = 11;
   private _pageHeight = 280;
   private _font = 'Arial';
@@ -15,18 +16,20 @@ export class CmbtZoneToPDF {
   private _ratio = 4;
 
   generatePdf(
-    blocks: Array<Coord>,
-    streetBlocks: Array<CmbtZoneBlock>,
     blocksDescriptions: Array<Array<string>>,
     svg?: any
   ) {
-    const doc = this.setupDoc();
+    let doc = this.setupDoc();
     doc.setFont(this._font, 'normal');
     doc.setFontSize(this._fontSize);
-
-    doc.addSvgAsImage(svg, 5,5, 200, 260);
-    this.createSecondPage(doc, blocksDescriptions);
-    doc.save('CombatZone.pdf');
+    // convert the svg to png
+    this.svgConverterService.convertSvgToPng(svg).then(data => {
+      doc.addImage(data, 'PNG', 5, 5, 200, 260);
+      this.createSecondPage(doc, blocksDescriptions);
+      doc.save('CombatZone.pdf');
+    });
+    //this.exportSvgToPdf(doc, svg, 5, 5, 200, 260);
+    
   }
 
   setupDoc(): jsPDF {
@@ -115,7 +118,7 @@ export class CmbtZoneToPDF {
       b.forEach((desc, j) => {
         const description: Array<string>
           = doc.splitTextToSize(`${this._blockLabels[j]} - ${desc}`, 180);
-        description.forEach( txt => {
+        description.forEach(txt => {
           doc.text(txt, this._left + 5, line);
           line = this.startNewPage(doc, line);
         });
@@ -131,4 +134,6 @@ export class CmbtZoneToPDF {
     }
     return line + this._lineheight;
   }
+
+  
 }
