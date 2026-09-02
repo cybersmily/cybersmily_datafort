@@ -1,11 +1,14 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { saveAs } from 'file-saver-es';
 import { svgAsPngUri } from 'save-svg-as-png';
+import { CsSvgConverterService } from './../../cs-svg-converter/cs-svg-converter.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class SaveFileService {
+  private svgConverterService = inject(CsSvgConverterService);
+
   constructor() {}
 
   SaveAsFile(fileName: string, data: any, extension?: string) {
@@ -16,10 +19,23 @@ export class SaveFileService {
     saveAs(blob, `${fileName}.${ext}`);
   }
 
-  SaveAsPng(fileName: string, data: any) {
-    // saveSvgAsPng(data, fileName);
-    svgAsPngUri(data, {}).then((uri) => {
+  SaveSvgAsPng(fileName: string, svgData: any) { 
+    if(!fileName.includes('.png')) {
+      fileName = `${fileName}.png`;
+    }
+    this.svgConverterService.convertSvgToPng(svgData).then((uri) => {
       saveAs(uri, fileName);
     });
+    return;
+  }
+
+  SaveSvgAsJpg(fileName: string, svgData: any) { 
+    if(!fileName.includes('.jpg')) {
+      fileName = `${fileName}.jpg`;
+    }
+    this.svgConverterService.convertSvgToJpeg(svgData).then((uri) => {
+      saveAs(uri, fileName);
+    });
+    return;
   }
 }
