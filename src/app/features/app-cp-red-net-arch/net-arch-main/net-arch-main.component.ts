@@ -115,7 +115,7 @@ export class NetArchMainComponent implements OnInit {
 
   savePNG() : void {
     const output = this.svgRef.nativeElement.querySelector(SVG_ELEMENT_ID);
-    this.saveFile.SaveAsPng('NetarchPNGDiagram.png', output);
+    this.saveFile.SaveSvgAsPng('NetarchPNGDiagram.png', output);
   }
 
   load($event) : void {

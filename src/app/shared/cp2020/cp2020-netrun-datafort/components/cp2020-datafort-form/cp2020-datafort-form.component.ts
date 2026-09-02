@@ -95,7 +95,7 @@ export class Cp2020DatafortFormComponent implements OnInit {
       ),
       'image/svg+xml'
     );
-    this.saveService.SaveAsPng(
+    this.saveService.SaveSvgAsPng(
       this.fileName,
       svg.getElementById('datafort-cp2020')
     );
