@@ -13,7 +13,7 @@ service:
 
 ingress:
   enabled: true
-  className: nginx-external
+  className: ingress-external
   annotations:
     cert-manager.io/cluster-issuer: ca-issuer
   host: cybersmily.ext.jrbhome.net
