@@ -52,7 +52,8 @@
     "save-svg-as-png": "^1.4.17",
     "svg2pdf.js": "^2.7.0",
     "tslib": "^2.3.0",
-    "uuid": "^14.0.0"
+    "uuid": "^14.0.0",
+    "zone.js": "^0.15.1"
   },
   "devDependencies": {
     "@angular/cli": "^21.2.19",

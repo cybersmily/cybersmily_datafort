@@ -1,0 +1,55 @@
+replicaCount: 1
+
+image:
+  repository: registry.jrbhome.net/cybersmily
+  tag: ""            # defaults to .Chart.AppVersion when empty
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+
+service:
+  type: ClusterIP
+  port: 80
+
+# External (internet-facing) Ingress, on Traefik until the cluster's external Gateway takes over
+# 192.168.1.118; then this goes (enabled: false), and the external route below serves the host.
+ingress:
+  enabled: true
+  className: ingress-external
+  annotations:
+    cert-manager.io/cluster-issuer: ca-issuer
+  host: cybersmily.ext.jrbhome.net
+  tls:
+    enabled: true
+    secretName: cybersmily-ext-tls
+
+# Routes through the cluster's Gateways (jrbhome-infra k8s/apps/gateway), keyed by Gateway. listener
+# is the Gateway's listener whose wildcard certificate covers the host: on the external Gateway,
+# https (*.ext.jrbhome.net). templates/httproute.yaml. Until the external Gateway takes over
+# 192.168.1.118, this route answers on 192.168.1.111 (LAN only), for testing.
+#
+# The routes attach only once the namespace carries gateway/exposure. The chart doesn't render the
+# namespace (bin/deploy creates it with --create-namespace), so its labels are set with kubectl:
+#   kubectl label namespace cybersmily --overwrite gateway/exposure=external \
+#     pod-security.kubernetes.io/enforce=baseline pod-security.kubernetes.io/warn=baseline \
+#     pod-security.kubernetes.io/audit=baseline
+# baseline, not restricted: nginx runs as root here (restricted needs an unprivileged nginx image).
+routes:
+  external:
+    host: cybersmily.ext.jrbhome.net
+    listener: https
+
+resources:
+  limits:
+    cpu: 250m
+    memory: 128Mi
+  requests:
+    cpu: 25m
+    memory: 32Mi
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+podSecurityContext: {}
+securityContext: {}
