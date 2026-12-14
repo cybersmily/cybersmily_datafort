@@ -65,7 +65,7 @@ import { Cp2020SourceSelectorComponent } from "./../shared/cp2020/cp2020-source-
     Cp2020ContactsModule,
     Cp2020GearModule,
     ImageHolderModule,
-    ModalModule.forRoot(),
+    ModalModule,
     Cp2020SourceSelectorComponent
 ],
   providers: [

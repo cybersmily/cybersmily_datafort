@@ -10,10 +10,10 @@ import { BsDropdownMenuDirective } from 'ngx-bootstrap/dropdown';
 @NgModule({
   imports: [
     CommonModule,
-    BsDropdownModule.forRoot(),
-    TooltipModule.forRoot(),
-    ModalModule.forRoot(),
-    AccordionModule.forRoot()
+    BsDropdownModule,
+    TooltipModule,
+    ModalModule,
+    AccordionModule
   ],
   exports: [
     BsDropdownModule,
