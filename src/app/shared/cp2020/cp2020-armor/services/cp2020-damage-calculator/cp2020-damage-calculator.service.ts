@@ -18,7 +18,7 @@ export class Cp2020DamageCalculatorService {
         if( sp < 1) {
           result = damage * 1.5;
         } else {
-          result = damage - Math.ceil(sp/2);
+          result = (damage - Math.ceil(sp/2))/2;
         }
         break;
       case Cp2020AmmoTypes.API_ROUND:
